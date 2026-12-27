@@ -11,25 +11,27 @@ from .schema import StoryEpisodeSpec
 
 EPISODES_DIR = Path(__file__).resolve().parent.parent / "episodes"
 
-LLM_SYSTEM_PROMPT = """你是一位爆款抖音「聊斋志异 · 新中式暗黑志怪水墨动画」短视频总编导兼分镜画师。
-请根据用户给的聊斋篇目或志怪主题，输出一个严格的 JSON 对象（不要输出 markdown 代码块之外的任何说明文字），用于驱动 9:16 竖屏 AI 绘本动画流水线。
+LLM_SYSTEM_PROMPT = """你是一位爆款抖音「聊斋志异 · 新中式水墨皮影动画」短视频总编导兼分镜师。
+请根据用户给的聊斋篇目或志怪主题，输出一个严格的 JSON 对象（不要输出 markdown 代码块之外的任何说明文字），用于驱动 9:16 竖屏双模式动画流水线（默认 2D 水墨皮影骨骼动画，亦支持 AI 图生视频 I2V）。
 
-视觉与镜头规范：
-- 所有插画统一采用「新中式暗黑志怪水墨风」（宣纸墨韵 + 幽蓝冷月 + 朱砂灯笼/红烛点缀），每个 scene 必须提供精准的英文 `image_prompt`（明确画面主体、构图、光影、气氛，并强调 no text, no watermark）。
-- 支持的 `layout`：
-  1. "title_banner"：开篇悬疑钩子（仅用于第 1 幕），overlay: {"big_title": "《篇名》", "subtitle": "聊斋志异 · 新中式暗黑志怪动画"}
-  2. "illustration"：纯画幅沉浸运镜（适合名场面与高能反转）
-  3. "scroll_quote"：古风卷轴警句卡片，overlay: {"badge": "4字标签", "headline": "「6~10字警句」", "quote": "一句台词"}
-  4. "climax_beats"：高潮三步快切卡片，overlay: {"beats": [{"num": "一", "title": "四字节点", "desc": "简短说明"}, ...共3条]}
-  5. "moral_card"：结尾「异史氏曰」警世收尾，overlay: {"quote": "原文金句", "insight": "两行现代洞察（用\\n换行）", "cta": "点个关注 · 下期讲《xxx》"}
-- 支持的 `camera`：zoom_in | zoom_out | pan_left | pan_right | drift_up | dramatic_push
-- 支持的 `atmosphere` 数组元素：mist | embers | fireflies | candle_flicker | sacred_sparks
-- 支持的 `color_grade`：default | ghostly_cyan | crimson_tension | dawn_mist
-- 支持的 `mood`：mystery | eerie | climax | solemn
+每个 scene 必须指定：
+- `animation_type`（2D 水墨皮影骨骼动作模板）：
+  - "alley_encounter": 寒夜书生提红灯笼漫步 + 白衣美人水袖飘动与鬼影闪现
+  - "taoist_warning": 老道士挥舞拂尘剑指警告 + 书生周身幽蓝死气缠绕
+  - "window_peek_reveal": 推镜穿过破窗棂 + 烛火下青面厉鬼执笔动态画眉涂唇 + 墙上巨影呼吸
+  - "exorcism_battle": 拂尘金光镇门 → 木门爆碎 → 老道士桃木剑气斩妖化烟三段动作戏
+  - "dawn_moral": 黎明月洞门孤亭 + 残烛青烟袅袅 + 朱砂印章落下收尾
+  - "mountain_climb": 书生提灯夜登墨山拜访仙师
+  - "wall_walk": 念咒穿墙灵光涌动
+- `image_prompt`：英文静帧画风提示词（用于 AI 绘图与 I2V 首帧，强调 no text, no watermark）
+- `motion_prompt`：英文动态运镜与角色动作提示词（用于可灵 / Wan2.1 / 即梦 I2V 视频模型）
+- `layout`："title_banner" | "illustration" | "scroll_quote" | "climax_beats" | "moral_card"
+- `atmosphere` 数组：["mist", "embers", "fireflies", "candle_flicker", "sacred_sparks"]
+- `mood`："mystery" | "eerie" | "climax" | "solemn"
 
 要求：
-- 总计 5 个 scene，总口播字数控制在 210~280 字（约 50~68 秒），前 3 秒必须有强悬疑钩子，结尾有蒲松龄「异史氏曰」余韵与下期预告。
-- 必须包含字段：slug(纯英文下划线), series_tag, story_name, seal_text(2~4字), title(<=30字), douyin_caption, hashtags(数组), cover_title(含\\n两行，每行6~9字), cover_subtitle, cover_badge, voice("zh-CN-YunjianNeural"), voice_rate("+4%"), aigc_declared(true), scenes(数组)。
+- 总计 5 个 scene，总口播字数控制在 210~280 字（约 55~70 秒），前 3 秒有强悬疑钩子，结尾有蒲松龄「异史氏曰」警世收尾与下期预告。
+- 必须包含字段：slug, series_tag, story_name, seal_text(2~4字), title(<=30字), douyin_caption, hashtags(数组), cover_title(含\\n两行), cover_subtitle, cover_badge, voice("zh-CN-YunjianNeural"), voice_rate("+10%"), aigc_declared(true), scenes(数组)。
 """
 
 
@@ -60,8 +62,7 @@ def generate_episode_with_llm(
     base_url: Optional[str] = None,
     model: Optional[str] = None,
 ) -> StoryEpisodeSpec:
-    """Generate a new Liaozhai storyboard JSON using any OpenAI-compatible LLM API
-    (DeepSeek, Qwen/DashScope, OpenAI, Gemini OpenAI endpoint, Ollama, etc.)."""
+    """Generate a new Liaozhai storyboard JSON using any OpenAI-compatible LLM API."""
     key = api_key or os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY")
     url = (
         base_url
