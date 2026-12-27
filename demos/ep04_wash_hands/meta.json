@@ -1,0 +1,26 @@
+{
+  "slug": "ep04_wash_hands",
+  "lesson_topic": "七步洗手法",
+  "title": "摸完滑梯直接抓零食吃？手心藏着多少隐形小细菌！《七步洗手法》",
+  "caption": "饭前便后敷衍冲一下水可不行！跟小兔米粒和小狐狸阿橘一起唱「内外夹弓大立腕」，20秒轻松冲走手心小细菌！AI辅助制作",
+  "hashtags": [
+    "七步洗手法",
+    "儿童卫生习惯",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 39.31,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T14:59:27.263193+00:00"
+}

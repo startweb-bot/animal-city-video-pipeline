@@ -1,0 +1,26 @@
+{
+  "slug": "ep10_share_toys",
+  "lesson_topic": "好朋友学会分享",
+  "title": "在游乐园抢玩具吵架了怎么办？学会分享和轮流玩，快乐翻倍！",
+  "caption": "孩子在游乐园爱抢玩具或不知道怎么交朋友？让小兔米粒和小狐狸阿橘用暖心故事，教会宝贝「轮流玩+交换分享」的高情商魔法！AI辅助制作",
+  "hashtags": [
+    "儿童情商培养",
+    "学会分享",
+    "社交启蒙",
+    "儿童动画",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 41.01,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T15:04:16.449582+00:00"
+}

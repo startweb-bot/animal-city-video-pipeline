@@ -1,0 +1,115 @@
+{
+  "slug": "ep07_electricity_safety",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第07集",
+  "lesson_topic": "湿手别碰插座",
+  "title": "刚洗完湿漉漉的小手去拔插头？居家用电安全红线必看！",
+  "douyin_caption": "居家安全头等大事！千万别让娃用湿手碰插座，也别把金属玩具塞进插孔！小兔米粒50秒讲透儿童用电安全，家长必收藏！AI辅助制作",
+  "hashtags": [
+    "儿童安全教育",
+    "用电安全",
+    "居家安全",
+    "儿童动画",
+    "动物城安全小课堂",
+    "育儿知识"
+  ],
+  "cover_title": "湿手千万别碰插座！\n居家用电安全课",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 远离电老虎保护自己",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "湿手绝对不碰开关、插头和电器",
+    "不把手指、钥匙或铁丝塞进插座孔",
+    "不用插座盖好保护盖，插拔请大人帮忙"
+  ],
+  "cta_text": "点赞收藏 · 居家安全知识每天都要提醒宝贝！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_danger",
+      "chapter_tag": "第1幕 · 危险电火花",
+      "scene_action": "living_room_danger",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "accent_color": "#FF3B30",
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "洗完手还没擦干，我直接去插上小风扇的插头吧！",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "快住手阿橘！水会导电，湿手碰插座会被藏在里面的电老虎咬伤的！",
+          "emotion": "worried"
+        }
+      ],
+      "image_prompt": "Sunny Animal City living room with a glowing warning power outlet sparking yellow lightning bolts while Mili holds her STOP sign stopping wet-pawed Aju.",
+      "motion_prompt": "Warning lightning sparks flash around the wall socket while Mili quickly holds up her red STOP sign to protect startled Aju.",
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《湿手别碰插座》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 居家用电安全课"
+      }
+    },
+    {
+      "id": "scene_02_safe",
+      "chapter_tag": "第2幕 · 盖上安全保护盖",
+      "scene_action": "living_room_safe",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "accent_color": "#2EC46A",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "插拔插头一定要请爸爸妈妈帮忙，空着的插孔盖上安全保护盖，绝不拿铁丝钥匙去捅！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "吓我一跳！以后我一定先擦干小手，远离危险插座！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Animal City living room where a bright green child-proof safety cap covers the wall socket cleanly as Mili and Aju smile safely.",
+      "motion_prompt": "The green safety cover clicks securely over the outlet with a soft glow as Mili and Aju cheer safely.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 用电安全口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "accent_color": "#2EA3F2",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "记住安全红线的阿橘最棒啦，奖励一颗用电小卫士星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "湿手不碰电，插孔不乱捅，安全盖护童心！点赞收藏，明天一起学早睡长高高！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City plaza with golden reward stars shimmering around Mili and Aju.",
+      "motion_prompt": "Sparkling golden stars rain gently down as Mili congratulates Aju.",
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 居家用电安全口诀 ⭐",
+        "tips": [
+          "湿手绝对不碰开关、插头和电器",
+          "不把手指、钥匙或铁丝塞进插座孔",
+          "插拔插头请大人帮忙，空孔盖好保护盖"
+        ]
+      }
+    }
+  ]
+}

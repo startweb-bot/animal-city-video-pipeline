@@ -78,6 +78,7 @@ def build_timeline_payload(
             "safety_tips": episode.safety_tips,
             "cta_text": episode.cta_text,
             "cover_image_url": _file_to_data_uri(cover_image),
+            "cover_scene_action": episode.scenes[0].scene_action if episode.scenes else "crosswalk_temptation",
         },
         "total_duration": round(cursor, 4),
         "scenes": scenes_payload,

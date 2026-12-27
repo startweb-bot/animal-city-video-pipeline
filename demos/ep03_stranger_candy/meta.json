@@ -1,0 +1,26 @@
+{
+  "slug": "ep03_stranger_candy",
+  "lesson_topic": "陌生人给糖果能要吗",
+  "title": "公园里陌生人递来大棒棒糖，小狐狸差点跟走了？儿童防拐口诀！",
+  "caption": "带娃去公园必看！陌生人用大棒棒糖和小玩具诱惑怎么办？小兔米粒教你3句黄金防拐口诀，建议家长点赞收藏给娃看！AI辅助制作",
+  "hashtags": [
+    "儿童防拐",
+    "安全教育",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂",
+    "防走失"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 39.23,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T14:59:21.377615+00:00"
+}

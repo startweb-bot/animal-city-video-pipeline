@@ -1,0 +1,14 @@
+=== 动物城安全小课堂 · 抖音发布包检查清单 ===
+课程主题: 《垃圾分类大挑战》
+渲染模式: cartoon_preview
+视频文件: video.mp4 (41.6s, 1080x1920 9:16)
+封面图片: cover.jpg
+字幕文件: subtitles.srt (已硬烧录至抖音安全区)
+
+【建议标题/正文】
+环保好习惯从小培养！蓝可回收、绿厨余、红有害、灰其他，让小兔米粒和小狐狸阿橘用趣味游戏教宝贝垃圾分类！AI辅助制作 #垃圾分类 #环保启蒙 #儿童科普 #儿童动画 #动物城安全小课堂 #好习惯
+
+【3D 电影级画质升级提示】
+如想把本集一键升级为即梦/可灵 3D 皮克斯画质，可配置 VIDEO_API_KEY + IMAGE_API_KEY 自动生成，
+或直接复制同目录 prompts_for_jimeng_kling.txt 到即梦/可灵网页端生成 4 段视频，
+放入 assets/ep05_trash_sorting/clips/<scene_id>.mp4 后重新运行 run_pipeline.py！

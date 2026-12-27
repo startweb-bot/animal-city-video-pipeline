@@ -1,0 +1,115 @@
+{
+  "slug": "ep06_eat_veggies",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第06集",
+  "lesson_topic": "蔬菜超人打败挑食",
+  "title": "小狐狸只吃炸鸡不吃蔬菜？原来胡萝卜和西兰花藏着超能力！",
+  "douyin_caption": "家里有挑食不爱吃青菜的宝宝？快看动物城餐厅里，胡萝卜和西兰花如何帮小狐狸阿橘变强壮！建议饭前放给娃看～AI辅助制作",
+  "hashtags": [
+    "宝宝挑食",
+    "爱吃蔬菜",
+    "儿童好习惯",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂"
+  ],
+  "cover_title": "挑食不吃青菜？\n蔬菜藏着超能力！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 好好吃饭长壮壮",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "胡萝卜护眼睛，看书玩耍更明亮",
+    "绿叶菜补维C，赶走感冒精力足",
+    "荤素搭配不挑食，每天都有大能量"
+  ],
+  "cta_text": "点赞收藏 · 今天晚饭陪宝贝一起吃蔬菜超人！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_picky",
+      "chapter_tag": "第1幕 · 挑食的小狐狸",
+      "scene_action": "veggie_table",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "accent_color": "#FF7A33",
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "哼，绿绿的西兰花和胡萝卜我不爱吃，我只想吃炸鸡和薯条！",
+          "emotion": "worried"
+        },
+        {
+          "speaker": "mili",
+          "text": "阿橘别小看它们呀！每一种彩色蔬菜，都是守护身体的超级小英雄！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Warm sunlit Animal City dining table with glowing cute cartoon broccoli and carrot on a white plate as Aju pouts and Mili smiles warmly.",
+      "motion_prompt": "Golden magical light glows around the cheerful carrot and broccoli on the sunny table while Mili introduces them to curious Aju.",
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《蔬菜超人来啦》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 告别挑食长壮壮"
+      }
+    },
+    {
+      "id": "scene_02_power",
+      "chapter_tag": "第2幕 · 蔬菜超能力",
+      "scene_action": "veggie_table",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "accent_color": "#2EC46A",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "橙色胡萝卜保护眼睛亮晶晶，绿色西兰花帮你赶走感冒病毒，让你跑得像风一样快！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "咔嚓咔嚓！哇，原来胡萝卜甜滋滋的，我感觉充满超能力啦！",
+          "emotion": "excited"
+        }
+      ],
+      "image_prompt": "Aju joyfully tasting crunchy carrot and broccoli with sparkling green and orange energy stars glowing around him.",
+      "motion_prompt": "Aju grins delightedly munching crisp vegetables as golden vitamin sparkles dance around the dining table.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 吃饭小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "accent_color": "#2EA3F2",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "光盘行动大成功，奖励阿橘一颗大力士小星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "红橙黄绿都爱吃，荤素搭配身体棒！点个关注，今晚还有居家用电安全课！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City plaza with celebratory golden stars as Mili cheers for strong happy Aju.",
+      "motion_prompt": "Golden stars float brightly as Mili pins a reward badge onto beaming Aju.",
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 好好吃饭小口诀 ⭐",
+        "tips": [
+          "胡萝卜护眼睛，看书玩耍更明亮",
+          "绿叶菜补维C，赶走感冒精力足",
+          "荤素搭配不挑食，每天都有大能量"
+        ]
+      }
+    }
+  ]
+}

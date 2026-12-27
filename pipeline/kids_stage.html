@@ -55,7 +55,6 @@
   };
   const easeInOut = t => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t, 0, 1));
 
-  // Optional 3D Pixar keyframe cache (if user configured IMAGE_API_KEY or dropped local keyframes)
   const ART_CACHE = {};
   function loadImage(url) {
     return new Promise((resolve) => {
@@ -78,16 +77,15 @@
     };
   }
 
-  const sparkles = Array.from({ length: 42 }, (_, i) => {
+  const sparkles = Array.from({ length: 44 }, (_, i) => {
     const r = mulberry32(7700 + i * 31);
     return {
       x: r() * W, y: 120 + r() * 1400,
-      size: 6 + r() * 14, phase: r() * Math.PI * 2, speed: 1.6 + r() * 2.8,
+      size: 7 + r() * 14, phase: r() * Math.PI * 2, speed: 1.6 + r() * 2.8,
       color: ['#FFD447', '#FF7EB6', '#56E0FF', '#7CF29C', '#FF9F43'][i % 5]
     };
   });
 
-  // ---------- 3D-SHADED SUNNY ANIMAL CITY BACKGROUND ----------
   function drawStar(cx, cy, r, color, rot = 0, alpha = 1) {
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -106,35 +104,26 @@
     ctx.restore();
   }
 
-  function drawAnimalCityBackdrop(t, opts = {}) {
-    const { roadY = 1230, skyWarmth = 0 } = opts;
+  function drawHeart(cx, cy, size, color, alpha = 0.9) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.35);
+    ctx.bezierCurveTo(-size, -size * 0.35, -size * 0.55, -size * 1.15, 0, -size * 0.45);
+    ctx.bezierCurveTo(size * 0.55, -size * 1.15, size, -size * 0.35, 0, size * 0.35);
+    ctx.fill();
+    ctx.restore();
+  }
 
-    // 1. Vibrant Pixar Sunny Sky
-    const sky = ctx.createLinearGradient(0, 0, 0, roadY);
-    sky.addColorStop(0, skyWarmth ? '#3FB6FF' : '#45B8FF');
-    sky.addColorStop(0.55, skyWarmth ? '#FFE2A8' : '#BCEBFF');
-    sky.addColorStop(1, '#FFF7DE');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, roadY + 20);
-
-    // Warm sun glow in upper right
-    const sunG = ctx.createRadialGradient(860, 260, 20, 860, 260, 340);
-    sunG.addColorStop(0, 'rgba(255, 252, 214, 0.95)');
-    sunG.addColorStop(0.3, 'rgba(255, 232, 146, 0.48)');
-    sunG.addColorStop(1, 'rgba(255, 232, 146, 0)');
-    ctx.fillStyle = sunG;
-    ctx.fillRect(460, 0, 620, 640);
-
-    // Drifting fluffy 3D clouds
-    const cloudSpecs = [
-      [180, 270, 1.0, 18], [620, 210, 0.85, 13], [940, 340, 0.9, 22]
-    ];
+  function drawClouds(t) {
+    const cloudSpecs = [[180, 270, 1.0, 18], [620, 210, 0.85, 13], [940, 340, 0.9, 22]];
     for (const [bx, by, sc, spd] of cloudSpecs) {
       const cx = ((bx + t * spd) % (W + 320)) - 160;
       ctx.save();
       ctx.translate(cx, by); ctx.scale(sc, sc);
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.shadowColor = 'rgba(130,196,238,0.35)'; ctx.shadowBlur = 16;
       ctx.beginPath();
       ctx.arc(-55, 10, 38, 0, Math.PI * 2);
       ctx.arc(0, -10, 54, 0, Math.PI * 2);
@@ -143,8 +132,42 @@
       ctx.fill();
       ctx.restore();
     }
+  }
 
-    // 2. Zootopia-inspired colorful rounded Animal City skyline!
+  function drawBubbles(t, count = 22, yMin = 500, yMax = 1520, color = 'rgba(180, 244, 255, 0.65)') {
+    for (let i = 0; i < count; i++) {
+      const r = mulberry32(3100 + i * 53);
+      const bx = r() * W + Math.sin(t * 2 + i) * 28;
+      const by = yMax - ((r() * (yMax - yMin) + t * (55 + r() * 50)) % (yMax - yMin));
+      const rad = 14 + r() * 26;
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(bx, by, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath(); ctx.arc(bx - rad * 0.32, by - rad * 0.32, rad * 0.24, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // ---------- 10 DISTINCT SUNNY ANIMAL CITY ENVIRONMENTS ----------
+
+  // ENV 1: Classic Sunny Animal City Crosswalk Boulevard
+  function drawAnimalCityBackdrop(t, opts = {}) {
+    const { roadY = 1230, skyWarmth = 0, showCrosswalk = true } = opts;
+    const sky = ctx.createLinearGradient(0, 0, 0, roadY);
+    sky.addColorStop(0, skyWarmth ? '#3FB6FF' : '#45B8FF');
+    sky.addColorStop(0.55, skyWarmth ? '#FFE2A8' : '#BCEBFF');
+    sky.addColorStop(1, '#FFF7DE');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, roadY + 20);
+
+    const sunG = ctx.createRadialGradient(860, 260, 20, 860, 260, 340);
+    sunG.addColorStop(0, 'rgba(255, 252, 214, 0.95)');
+    sunG.addColorStop(0.3, 'rgba(255, 232, 146, 0.48)');
+    sunG.addColorStop(1, 'rgba(255, 232, 146, 0)');
+    ctx.fillStyle = sunG; ctx.fillRect(460, 0, 620, 640);
+    drawClouds(t);
+
     const buildings = [
       { x: -10, y: 690, w: 205, h: 460, top: '#FF9A76', bot: '#F26B5B', dome: true },
       { x: 175, y: 580, w: 215, h: 570, top: '#6DD5FA', bot: '#3B9AE1', dome: false },
@@ -158,10 +181,7 @@
       bg.addColorStop(0, b.top); bg.addColorStop(1, b.bot);
       ctx.fillStyle = bg;
       ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, [26, 26, 0, 0]); ctx.fill();
-      if (b.dome) {
-        ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.y + 8, b.w * 0.34, Math.PI, 0); ctx.fill();
-      }
-      // Sunny rounded windows
+      if (b.dome) { ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.y + 8, b.w * 0.34, Math.PI, 0); ctx.fill(); }
       ctx.fillStyle = 'rgba(255, 250, 226, 0.72)';
       for (let wy = b.y + 44; wy < roadY - 120; wy += 62) {
         for (let wx = b.x + 28; wx < b.x + b.w - 38; wx += 52) {
@@ -170,64 +190,330 @@
       }
     }
 
-    // Lush green & cherry-blossom city park trees along the boulevard
     const trees = [
-      [70, roadY - 120, 92, '#4CC97A', '#2EA35C'],
-      [250, roadY - 105, 76, '#FF9EC7', '#EB6B9E'],
-      [840, roadY - 115, 86, '#4CC97A', '#2EA35C'],
-      [1010, roadY - 105, 82, '#FF9EC7', '#EB6B9E'],
+      [70, roadY - 120, 92, '#4CC97A', '#2EA35C'], [250, roadY - 105, 76, '#FF9EC7', '#EB6B9E'],
+      [840, roadY - 115, 86, '#4CC97A', '#2EA35C'], [1010, roadY - 105, 82, '#FF9EC7', '#EB6B9E'],
     ];
     for (const [tx, ty, tr, c1, c2] of trees) {
       const sway = Math.sin(t * 2.0 + tx * 0.02) * 5;
-      ctx.fillStyle = '#8A5A3B';
-      ctx.fillRect(tx - 14, ty + 20, 28, 110);
+      ctx.fillStyle = '#8A5A3B'; ctx.fillRect(tx - 14, ty + 20, 28, 110);
       const tg = ctx.createRadialGradient(tx - 18 + sway, ty - 18, 10, tx + sway, ty, tr);
       tg.addColorStop(0, c1); tg.addColorStop(1, c2);
-      ctx.fillStyle = tg;
-      ctx.beginPath(); ctx.arc(tx + sway, ty, tr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(tx + sway, ty, tr, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 3. Sunny Sidewalk + Asphalt Road + Crisp White Zebra Crosswalk (斑马线)!
-    // Far curb
-    ctx.fillStyle = '#F6E8CC';
-    ctx.fillRect(0, roadY - 42, W, 46);
-    // Asphalt road
-    const roadG = ctx.createLinearGradient(0, roadY, 0, H);
-    roadG.addColorStop(0, '#4E5B6E');
-    roadG.addColorStop(0.55, '#3C4757');
-    roadG.addColorStop(1, '#2B3544');
-    ctx.fillStyle = roadG;
-    ctx.fillRect(0, roadY, W, H - roadY);
+    ctx.fillStyle = '#F6E8CC'; ctx.fillRect(0, roadY - 42, W, 46);
+    if (showCrosswalk) {
+      const roadG = ctx.createLinearGradient(0, roadY, 0, H);
+      roadG.addColorStop(0, '#4E5B6E'); roadG.addColorStop(0.55, '#3C4757'); roadG.addColorStop(1, '#2B3544');
+      ctx.fillStyle = roadG; ctx.fillRect(0, roadY, W, H - roadY);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      for (let i = 0; i < 6; i++) {
+        const sy = roadY + 26 + i * 74, sh = 42 + i * 3;
+        ctx.beginPath(); ctx.roundRect(240 - i * 30, sy, 600 + i * 60, sh, 8); ctx.fill();
+      }
+      ctx.fillStyle = '#FBEFD6'; ctx.fillRect(0, H - 230, W, 230);
+      ctx.fillStyle = '#E6D2AC'; ctx.fillRect(0, H - 230, W, 16);
+    } else {
+      // Sunny tiled plaza floor!
+      const pg = ctx.createLinearGradient(0, roadY, 0, H);
+      pg.addColorStop(0, '#FFF1D0'); pg.addColorStop(1, '#E8D2A6');
+      ctx.fillStyle = pg; ctx.fillRect(0, roadY, W, H - roadY);
+    }
+  }
 
-    // Perspective white zebra crossing stripes!
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-    for (let i = 0; i < 6; i++) {
-      const sy = roadY + 26 + i * 74;
-      const sh = 42 + i * 3;
-      const leftX = 240 - i * 30;
-      const rightX = 840 + i * 30;
-      ctx.beginPath(); ctx.roundRect(leftX, sy, rightX - leftX, sh, 8); ctx.fill();
+  // ENV 2: Cozy Pastel Bathroom (for Brush Teeth & Wash Hands!)
+  function drawBathroomBackdrop(t, runningWater = false, showGerms = false) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#D4F5FF'); bg.addColorStop(0.62, '#A4E4FA'); bg.addColorStop(1, '#F6F9FC');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // Cute ceramic wall tiles
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3;
+    for (let x = 0; x < W; x += 108) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1280); ctx.stroke(); }
+    for (let y = 0; y < 1280; y += 108) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // Large glossy round bathroom mirror
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.arc(W / 2, 740, 260, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const mg = ctx.createLinearGradient(320, 500, 760, 960);
+    mg.addColorStop(0, '#E3F8FF'); mg.addColorStop(0.5, '#C4EEFF'); mg.addColorStop(1, '#F2FDFF');
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(W / 2, 740, 246, 0, Math.PI * 2); ctx.fill();
+    // Ceramic counter & shiny faucet
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 1210, W, 160);
+    ctx.fillStyle = '#8CCFF0'; ctx.fillRect(0, 1370, W, H - 1370);
+    ctx.fillStyle = '#B8C7D6';
+    ctx.beginPath(); ctx.roundRect(W / 2 - 22, 1080, 44, 130, 18); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(W / 2 - 22, 1080, 110, 34, 16); ctx.fill();
+
+    if (runningWater) {
+      // Sparkling flowing water stream!
+      const wg = ctx.createLinearGradient(W / 2 + 54, 1110, W / 2 + 54, 1260);
+      wg.addColorStop(0, '#6CE5FF'); wg.addColorStop(1, '#FFFFFF');
+      ctx.fillStyle = wg;
+      const wW = 24 + Math.sin(t * 16) * 5;
+      ctx.beginPath(); ctx.roundRect(W / 2 + 64 - wW / 2, 1112, wW, 136, 12); ctx.fill();
     }
 
-    // Near sidewalk foreground strip
-    ctx.fillStyle = '#FBEFD6';
-    ctx.fillRect(0, H - 230, W, 230);
-    ctx.fillStyle = '#E6D2AC';
-    ctx.fillRect(0, H - 230, W, 16);
+    if (showGerms) {
+      // Silly comical cartoon purple/green germs bouncing in a spotlight bubble!
+      const gx = W / 2, gy = 740;
+      for (let i = 0; i < 3; i++) {
+        const ang = t * 2.2 + i * 2.1;
+        const cx = gx + Math.cos(ang) * 115, cy = gy + Math.sin(ang * 1.3) * 75;
+        ctx.save(); ctx.translate(cx, cy);
+        ctx.fillStyle = i % 2 === 0 ? '#9B5DE5' : '#43C59E';
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
+        for (let sp = 0; sp < 8; sp++) {
+          const sa = (sp / 8) * Math.PI * 2 + t;
+          ctx.beginPath(); ctx.arc(Math.cos(sa) * 44, Math.sin(sa) * 44, 10, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-13, -6, 10, 0, Math.PI * 2); ctx.arc(13, -6, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1E1A24';
+        ctx.beginPath(); ctx.arc(-11, -5, 5, 0, Math.PI * 2); ctx.arc(11, -5, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#1E1A24'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 14, 12, 0.2, Math.PI - 0.2); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    drawBubbles(t, 26, 420, 1460);
+  }
+
+  // ENV 3: Sunny Animal City Park (for Stranger Safety & Playground Sharing!)
+  function drawParkBackdrop(t, mode = 'stranger') {
+    const sky = ctx.createLinearGradient(0, 0, 0, 1180);
+    sky.addColorStop(0, '#4AC3FF'); sky.addColorStop(0.6, '#C8F2FF'); sky.addColorStop(1, '#FFF8DF');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 1180);
+    drawClouds(t);
+    // Rolling sunny green hills
+    ctx.fillStyle = '#7EE081';
+    ctx.beginPath(); ctx.ellipse(260, 1180, 480, 240, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#56C868';
+    ctx.beginPath(); ctx.ellipse(820, 1180, 520, 270, 0, Math.PI, 0); ctx.fill();
+    // Park lawn & warm stone path
+    ctx.fillStyle = '#62CF72'; ctx.fillRect(0, 1160, W, H - 1160);
+    ctx.fillStyle = '#F7E7C4';
+    ctx.beginPath(); ctx.moveTo(220, 1160); ctx.lineTo(860, 1160); ctx.lineTo(W + 80, H); ctx.lineTo(-80, H); ctx.closePath(); ctx.fill();
+
+    // Lush blooming trees
+    for (const [tx, ty, tr, c] of [[120, 860, 110, '#3BB268'], [960, 840, 118, '#FF94BD']]) {
+      ctx.fillStyle = '#8B5A3C'; ctx.fillRect(tx - 18, ty + 20, 36, 260);
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.fill();
+    }
+
+    if (mode === 'stranger') {
+      // Wooden park bench + mysterious trench-coat wolf in dark sunglasses offering a giant swirling lollipop!
+      ctx.fillStyle = '#B87444'; ctx.beginPath(); ctx.roundRect(560, 1070, 380, 36, 10); ctx.fill();
+      ctx.fillRect(580, 1106, 20, 80); ctx.fillRect(900, 1106, 20, 80);
+      // Suspicious Stranger Silhouette (grey wolf in dark hat & shades)
+      ctx.save(); ctx.translate(770, 1180);
+      ctx.fillStyle = '#38465A'; ctx.beginPath(); ctx.roundRect(-64, -180, 128, 170, 36); ctx.fill();
+      ctx.fillStyle = '#6B7A8F'; ctx.beginPath(); ctx.arc(0, -230, 62, 0, Math.PI * 2); ctx.fill();
+      // Pointy grey wolf ears & fedora hat
+      ctx.beginPath(); ctx.moveTo(-48, -264); ctx.lineTo(-30, -326); ctx.lineTo(-8, -276); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(48, -264); ctx.lineTo(30, -326); ctx.lineTo(8, -276); ctx.fill();
+      ctx.fillStyle = '#253042'; ctx.fillRect(-74, -278, 148, 18); ctx.beginPath(); ctx.roundRect(-48, -324, 96, 52, 16); ctx.fill();
+      // Dark sunglasses
+      ctx.fillStyle = '#10151E';
+      ctx.beginPath(); ctx.roundRect(-44, -244, 38, 22, 6); ctx.roundRect(6, -244, 38, 22, 6); ctx.fill();
+      // Waving giant swirling lollipop
+      const sw = Math.sin(t * 5) * 14;
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(-64, -110); ctx.lineTo(-148, -140 + sw); ctx.stroke();
+      ctx.fillStyle = '#FF5E9C'; ctx.beginPath(); ctx.arc(-166, -152 + sw, 40, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFF4C8'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(-166, -152 + sw, 22, 0, Math.PI * 1.6); ctx.stroke();
+      ctx.restore();
+    } else {
+      // Rainbow Playground Slide + Colorful Building Blocks!
+      ctx.fillStyle = '#FF6B6B'; ctx.beginPath(); ctx.roundRect(620, 840, 120, 340, 18); ctx.fill();
+      ctx.strokeStyle = '#FFD93D'; ctx.lineWidth = 34; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(740, 920); ctx.quadraticCurveTo(860, 1140, 980, 1185); ctx.stroke();
+      // Floating sharing hearts
+      for (let i = 0; i < 8; i++) {
+        const hy = 1120 - ((t * 60 + i * 110) % 680);
+        const hx = 180 + i * 105 + Math.sin(t * 2.5 + i) * 24;
+        drawHeart(hx, hy, 22, i % 2 === 0 ? '#FF6B9D' : '#FF9F43', 0.78);
+      }
+    }
+  }
+
+  // ENV 4: Trash Sorting Eco-Plaza (4 Color-Coded Sorting Bins!)
+  function drawTrashSortingBackdrop(t) {
+    drawAnimalCityBackdrop(t, { roadY: 1240, showCrosswalk: false });
+    const bins = [
+      { x: 185, col: '#2EA3F2', name: '可回收', icon: '♻️' },
+      { x: 420, col: '#2EC46A', name: '厨余', icon: '🍎' },
+      { x: 655, col: '#FF5252', name: '有害', icon: '🔋' },
+      { x: 890, col: '#6C7A89', name: '其他', icon: '🧻' },
+    ];
+    bins.forEach((b, idx) => {
+      const bounce = Math.sin(t * 4.5 + idx * 1.2) > 0.65 ? -14 : 0;
+      ctx.save(); ctx.translate(b.x, 1180);
+      // Bin body
+      ctx.fillStyle = b.col; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.roundRect(-84, -140, 168, 220, 22); ctx.fill(); ctx.stroke();
+      // Bouncing lid
+      ctx.fillStyle = b.col;
+      ctx.beginPath(); ctx.roundRect(-94, -168 + bounce, 188, 36, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `700 44px ${FONT}`; ctx.fillText(b.icon, 0, -56);
+      ctx.font = `900 32px ${FONT}`; ctx.fillText(b.name, 0, 18);
+      ctx.restore();
+    });
+  }
+
+  // ENV 5: Sunny Animal City Dining Room (Eat Veggies!)
+  function drawDiningBackdrop(t) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#FFF4D4'); bg.addColorStop(0.65, '#FFE4B5'); bg.addColorStop(1, '#F2C58B');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // Sunny kitchen window
+    ctx.fillStyle = '#85DCFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.roundRect(170, 420, 740, 420, 32); ctx.fill(); ctx.stroke();
+    // Dining table & glowing Veggie Superheroes (Carrot & Broccoli)!
+    ctx.fillStyle = '#D98E54'; ctx.beginPath(); ctx.roundRect(60, 1160, 960, 240, 32); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(W / 2, 1220, 220, 56, 0, 0, Math.PI * 2); ctx.fill();
+    // Glowing golden aura behind smiling Carrot & Broccoli!
+    const vg = ctx.createRadialGradient(W / 2, 1080, 20, W / 2, 1080, 240);
+    vg.addColorStop(0, 'rgba(255, 232, 118, 0.85)'); vg.addColorStop(1, 'rgba(255, 232, 118, 0)');
+    ctx.fillStyle = vg; ctx.beginPath(); ctx.arc(W / 2, 1080, 240, 0, Math.PI * 2); ctx.fill();
+    const hop = Math.abs(Math.sin(t * 5)) * -18;
+    // Smiling Broccoli
+    ctx.save(); ctx.translate(450, 1120 + hop);
+    ctx.fillStyle = '#7ED957'; ctx.beginPath(); ctx.roundRect(-24, 0, 48, 74, 14); ctx.fill();
+    ctx.fillStyle = '#2EB85C';
+    ctx.beginPath(); ctx.arc(-36, -24, 42, 0, Math.PI * 2); ctx.arc(36, -24, 42, 0, Math.PI * 2); ctx.arc(0, -48, 48, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // Smiling Carrot
+    ctx.save(); ctx.translate(635, 1120 - hop * 0.7);
+    ctx.fillStyle = '#2EB85C'; ctx.beginPath(); ctx.ellipse(0, -68, 22, 34, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FF7A26'; ctx.beginPath(); ctx.moveTo(-42, -46); ctx.lineTo(42, -46); ctx.lineTo(0, 74); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // ENV 6: Living Room with Wall Power Socket & Electric Sparks (Electricity Safety!)
+  function drawLivingRoomBackdrop(t, safeCovered = false) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#FFF8E7'); bg.addColorStop(0.68, '#FDECC8'); bg.addColorStop(1, '#D9A773');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#C9905B'; ctx.fillRect(0, 1340, W, H - 1340);
+    // Cozy mint sofa on left
+    ctx.fillStyle = '#56C8A8'; ctx.beginPath(); ctx.roundRect(-20, 1060, 430, 290, 44); ctx.fill();
+    // Giant clear Wall Power Outlet on right!
+    ctx.save(); ctx.translate(770, 960);
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#C4D2E0'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(-115, -115, 230, 230, 28); ctx.fill(); ctx.stroke();
+    if (!safeCovered) {
+      // Socket holes + crackling animated yellow-blue warning sparks!
+      ctx.fillStyle = '#2E3B4E';
+      ctx.fillRect(-46, -54, 16, 46); ctx.fillRect(30, -54, 16, 46);
+      ctx.fillRect(-10, 24, 20, 46);
+      const pulse = 0.7 + 0.3 * Math.sin(t * 18);
+      ctx.strokeStyle = `rgba(255, 214, 10, ${pulse})`; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-140, -140); ctx.lineTo(-90, -100); ctx.lineTo(-125, -75); ctx.lineTo(-70, -40); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(145, -120); ctx.lineTo(95, -80); ctx.lineTo(130, -50); ctx.lineTo(76, -20); ctx.stroke();
+      // Warning triangle badge above socket
+      ctx.fillStyle = '#FF3B30';
+      ctx.beginPath(); ctx.moveTo(0, -245); ctx.lineTo(-74, -135); ctx.lineTo(74, -135); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFE066'; ctx.font = `900 72px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('⚡', 0, -172);
+    } else {
+      // Cute green child-proof safety cover installed!
+      ctx.fillStyle = '#2EC46A'; ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = `900 70px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('✓', 0, 4);
+    }
+    ctx.restore();
+  }
+
+  // ENV 7: Starry Dreamy Night Bedroom (Sleep Early!)
+  function drawStarryBedroomBackdrop(t) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#132048'); bg.addColorStop(0.55, '#253B75'); bg.addColorStop(1, '#3D4C8A');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // Arched starry window with glowing golden crescent moon!
+    ctx.fillStyle = '#0D1736'; ctx.strokeStyle = '#FFE08A'; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.roundRect(180, 410, 720, 560, [360, 360, 24, 24]); ctx.fill(); ctx.stroke();
+    // Glowing golden moon
+    ctx.save(); ctx.translate(650, 620);
+    ctx.fillStyle = '#FFE678'; ctx.beginPath(); ctx.arc(0, 0, 86, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0D1736'; ctx.beginPath(); ctx.arc(-32, -22, 74, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    for (const sp of sparkles.slice(0, 24)) {
+      const tw = 0.4 + 0.6 * Math.sin(t * sp.speed + sp.phase);
+      drawStar(sp.x, (sp.y % 900) + 120, sp.size * tw, '#FFE885', t + sp.phase, tw);
+    }
+    // Cozy warm bed + floating Zzz
+    ctx.fillStyle = '#5265A8'; ctx.fillRect(0, 1280, W, H - 1280);
+    ctx.fillStyle = '#FF9EC7'; ctx.beginPath(); ctx.roundRect(120, 1140, 840, 220, 44); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(150, 1110, 220, 90, 36); ctx.fill();
+    ctx.fillStyle = '#FFE885'; ctx.font = `900 54px ${FONT}`;
+    ctx.fillText('Z z z', 720 + Math.sin(t * 2) * 18, 1040 - ((t * 36) % 120));
+  }
+
+  // ENV 8: Animal City Glass Elevator Lobby (Elevator Safety!)
+  function drawElevatorBackdrop(t) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#E3F0FC'); bg.addColorStop(0.7, '#C4DCF5'); bg.addColorStop(1, '#8EAAC7');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // Elevator metallic frame & doors
+    ctx.fillStyle = '#5C7696'; ctx.beginPath(); ctx.roundRect(180, 520, 720, 860, [32, 32, 0, 0]); ctx.fill();
+    // LED digital floor display counting 1 -> 6
+    ctx.fillStyle = '#142238'; ctx.beginPath(); ctx.roundRect(410, 420, 260, 84, 18); ctx.fill();
+    const flr = (Math.floor(t * 0.8) % 6) + 1;
+    ctx.fillStyle = '#2CE066'; ctx.font = `900 52px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(`▲  ${flr}F`, 540, 464);
+    // Silver sliding elevator doors
+    ctx.fillStyle = '#B8CBE0'; ctx.fillRect(216, 556, 320, 824); ctx.fillRect(544, 556, 320, 824);
+    ctx.fillStyle = '#39516E'; ctx.fillRect(536, 556, 8, 824);
+    // Floor
+    ctx.fillStyle = '#F7EFE2'; ctx.fillRect(0, 1380, W, H - 1380);
+  }
+
+  // ENV 9: Animal City Fire Safety Station (119 Fire Escape!)
+  function drawFireSafetyBackdrop(t, showSmoke = true) {
+    drawAnimalCityBackdrop(t, { roadY: 1250, showCrosswalk: false });
+    // Glowing green Emergency Exit Sign (安全出口)
+    ctx.save(); ctx.translate(820, 560);
+    ctx.fillStyle = '#18B85C'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.roundRect(-130, -54, 260, 108, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = `900 44px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('安全出口 →', 0, 2);
+    ctx.restore();
+
+    // Cute Red 119 Fire Truck!
+    ctx.save(); ctx.translate(740, 1140 + Math.sin(t * 7) * 3);
+    ctx.fillStyle = '#FF3B30'; ctx.beginPath(); ctx.roundRect(-220, -110, 440, 190, 32); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-220, -8, 440, 28);
+    ctx.fillStyle = '#B8EAFF'; ctx.beginPath(); ctx.roundRect(-190, -86, 130, 68, 16); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.font = `900 58px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('119', 70, -40);
+    // Flashing siren light on roof!
+    const siren = Math.sin(t * 14) > 0 ? '#36B5FF' : '#FFE066';
+    ctx.fillStyle = siren; ctx.beginPath(); ctx.arc(-90, -124, 22, 0, Math.PI * 2); ctx.fill();
+    for (const wx of [-125, 125]) {
+      ctx.fillStyle = '#253140'; ctx.beginPath(); ctx.arc(wx, 82, 38, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#DCE6F2'; ctx.beginPath(); ctx.arc(wx, 82, 18, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    if (showSmoke) {
+      // Animated rising cartoon smoke clouds near upper half (illustrating why kids bend low!)
+      ctx.save();
+      for (let i = 0; i < 7; i++) {
+        const sx = ((i * 210 + t * 38) % (W + 240)) - 120;
+        const sy = 500 + (i % 3) * 70 + Math.sin(t * 2 + i) * 18;
+        ctx.fillStyle = 'rgba(130, 146, 164, 0.42)';
+        ctx.beginPath(); ctx.arc(sx, sy, 92, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
   }
 
   function drawTrafficLight(x, y, state, t) {
-    // state: 'red' | 'yellow' | 'green'
-    ctx.save();
-    ctx.translate(x, y);
-    // Pole
-    ctx.fillStyle = '#536275';
-    ctx.fillRect(-12, 0, 24, 340);
-    // Housing box with soft 3D highlight
-    ctx.fillStyle = '#253140';
-    ctx.strokeStyle = '#62768F'; ctx.lineWidth = 4;
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = '#536275'; ctx.fillRect(-12, 0, 24, 340);
+    ctx.fillStyle = '#253140'; ctx.strokeStyle = '#62768F'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect(-48, -190, 96, 210, 26); ctx.fill(); ctx.stroke();
-
     const lamps = [
       { key: 'red', cy: -140, on: '#FF3B30', off: '#5A2224' },
       { key: 'yellow', cy: -85, on: '#FFD60A', off: '#5C4D1E' },
@@ -238,53 +524,23 @@
       const pulse = lit ? (0.85 + 0.15 * Math.sin(t * 10)) : 1;
       if (lit) {
         const g = ctx.createRadialGradient(0, l.cy, 6, 0, l.cy, 74 * pulse);
-        g.addColorStop(0, l.on);
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(0, l.cy, 74 * pulse, 0, Math.PI * 2); ctx.fill();
+        g.addColorStop(0, l.on); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, l.cy, 74 * pulse, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = lit ? l.on : l.off;
       ctx.beginPath(); ctx.arc(0, l.cy, 22, 0, Math.PI * 2); ctx.fill();
-      if (lit) {
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.beginPath(); ctx.arc(-6, l.cy - 6, 6, 0, Math.PI * 2); ctx.fill();
-      }
     }
     ctx.restore();
   }
 
   function drawIceCreamTruck(x, y, scale, t) {
-    const bounce = Math.sin(t * 6.5) * 3;
-    ctx.save();
-    ctx.translate(x, y + bounce);
-    ctx.scale(scale, scale);
-    // Truck shadow
-    ctx.fillStyle = 'rgba(20,30,45,0.28)';
-    ctx.beginPath(); ctx.ellipse(0, 74, 150, 22, 0, 0, Math.PI * 2); ctx.fill();
-    // Pastel pink body
-    const g = ctx.createLinearGradient(0, -80, 0, 64);
-    g.addColorStop(0, '#FFB5D5'); g.addColorStop(1, '#FF7EB6');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.roundRect(-145, -75, 290, 138, 28); ctx.fill();
-    // Cream stripe & serving window
-    ctx.fillStyle = '#FFF9E8';
-    ctx.fillRect(-145, 4, 290, 26);
-    ctx.fillStyle = '#85DCFF';
-    ctx.beginPath(); ctx.roundRect(-100, -56, 128, 56, 12); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(56, -54, 70, 54, 12); ctx.fill();
-    // Awning stripes
-    for (let i = 0; i < 6; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#FF5E7E' : '#FFFFFF';
-      ctx.beginPath(); ctx.roundRect(-104 + i * 22, -62, 22, 22, [0, 0, 10, 10]); ctx.fill();
-    }
-    // Giant cute ice-cream cone on roof!
-    ctx.fillStyle = '#E5A35A';
-    ctx.beginPath(); ctx.moveTo(-22, -74); ctx.lineTo(22, -74); ctx.lineTo(0, -130); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#FFF4D4';
-    ctx.beginPath(); ctx.arc(0, -138, 28, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FF7EB6';
-    ctx.beginPath(); ctx.arc(0, -162, 20, 0, Math.PI * 2); ctx.fill();
-    // Wheels
+    ctx.save(); ctx.translate(x, y + Math.sin(t * 6.5) * 3); ctx.scale(scale, scale);
+    ctx.fillStyle = '#FFB5D5'; ctx.beginPath(); ctx.roundRect(-145, -75, 290, 138, 28); ctx.fill();
+    ctx.fillStyle = '#FFF9E8'; ctx.fillRect(-145, 4, 290, 26);
+    ctx.fillStyle = '#85DCFF'; ctx.beginPath(); ctx.roundRect(-100, -56, 128, 56, 12); ctx.roundRect(56, -54, 70, 54, 12); ctx.fill();
+    ctx.fillStyle = '#E5A35A'; ctx.beginPath(); ctx.moveTo(-22, -74); ctx.lineTo(22, -74); ctx.lineTo(0, -130); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFF4D4'; ctx.beginPath(); ctx.arc(0, -138, 28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FF7EB6'; ctx.beginPath(); ctx.arc(0, -162, 20, 0, Math.PI * 2); ctx.fill();
     for (const wx of [-84, 84]) {
       ctx.fillStyle = '#2B3442'; ctx.beginPath(); ctx.arc(wx, 64, 28, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#DCE6F2'; ctx.beginPath(); ctx.arc(wx, 64, 13, 0, Math.PI * 2); ctx.fill();
@@ -293,469 +549,351 @@
   }
 
   function drawBearBus(x, y, scale, t, talking = false) {
-    const bounce = Math.sin(t * 9.0) * 3.5;
-    ctx.save();
-    ctx.translate(x, y + bounce);
-    ctx.scale(scale, scale);
-
-    // Shadow
-    ctx.fillStyle = 'rgba(18, 28, 44, 0.34)';
-    ctx.beginPath(); ctx.ellipse(0, 132, 235, 28, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Cheerful yellow rounded double-decker Animal City Bus
-    const bg = ctx.createLinearGradient(0, -140, 0, 120);
-    bg.addColorStop(0, '#FFE066'); bg.addColorStop(1, '#F7B731');
-    ctx.fillStyle = bg;
-    ctx.strokeStyle = '#D98C1A'; ctx.lineWidth = 4;
+    ctx.save(); ctx.translate(x, y + Math.sin(t * 9.0) * 3.5); ctx.scale(scale, scale);
+    ctx.fillStyle = '#FFE066'; ctx.strokeStyle = '#D98C1A'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect(-220, -140, 440, 260, 42); ctx.fill(); ctx.stroke();
-
-    // Red stripe
-    ctx.fillStyle = '#FF5A4E';
-    ctx.fillRect(-218, 24, 436, 26);
-
-    // Upper deck cute windows
+    ctx.fillStyle = '#FF5A4E'; ctx.fillRect(-218, 24, 436, 26);
     ctx.fillStyle = '#B8EAFF';
-    for (let i = 0; i < 3; i++) {
-      ctx.beginPath(); ctx.roundRect(-184 + i * 130, -112, 108, 66, 16); ctx.fill();
-    }
-    // Lower front windshield with Bear Driver Dongdong inside!
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.roundRect(-184 + i * 130, -112, 108, 66, 16); ctx.fill(); }
     ctx.fillStyle = '#D2F2FF';
-    ctx.beginPath(); ctx.roundRect(-190, -24, 152, 82, 18); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(-16, -24, 206, 82, 18); ctx.fill();
-
-    // Friendly Bear Driver Dongdong (咚咚大叔) smiling in driver cab!
-    ctx.save();
-    ctx.translate(-114, 22);
-    // Bear ears & round face
+    ctx.beginPath(); ctx.roundRect(-190, -24, 152, 82, 18); ctx.roundRect(-16, -24, 206, 82, 18); ctx.fill();
+    // Dongdong Bear inside
+    ctx.save(); ctx.translate(-114, 22);
     ctx.fillStyle = '#8C583A';
-    ctx.beginPath(); ctx.arc(-28, -28, 12, 0, Math.PI * 2); ctx.arc(28, -28, 12, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, -6, 30, 0, Math.PI * 2); ctx.fill();
-    // Snout
-    ctx.fillStyle = '#D8AE88';
-    ctx.beginPath(); ctx.ellipse(0, 4, 15, 11, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#2B1B14';
-    ctx.beginPath(); ctx.ellipse(0, -1, 6, 4, 0, 0, Math.PI * 2); ctx.fill();
-    // Eyes
-    ctx.fillStyle = '#1E1A18';
-    ctx.beginPath(); ctx.arc(-11, -13, 4.5, 0, Math.PI * 2); ctx.arc(11, -13, 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(-12, -14.5, 1.8, 0, Math.PI * 2); ctx.arc(10, -14.5, 1.8, 0, Math.PI * 2); ctx.fill();
-    // Talking mouth
-    ctx.fillStyle = '#D94A4A';
+    ctx.beginPath(); ctx.arc(-28, -28, 12, 0, Math.PI * 2); ctx.arc(28, -28, 12, 0, Math.PI * 2); ctx.arc(0, -6, 30, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#D8AE88'; ctx.beginPath(); ctx.ellipse(0, 4, 15, 11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1E1A18'; ctx.beginPath(); ctx.arc(-11, -13, 4.5, 0, Math.PI * 2); ctx.arc(11, -13, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1F4B85'; ctx.beginPath(); ctx.roundRect(-24, -40, 48, 15, 8); ctx.fill();
     if (talking) {
+      ctx.fillStyle = '#D94A4A';
       ctx.beginPath(); ctx.ellipse(0, 10, 7, 3 + Math.abs(Math.sin(t * 16)) * 6, 0, 0, Math.PI * 2); ctx.fill();
-    } else {
-      ctx.strokeStyle = '#3B2318'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(0, 7, 6, 0.2, Math.PI - 0.2); ctx.stroke();
     }
-    // Navy cap
-    ctx.fillStyle = '#1F4B85';
-    ctx.beginPath(); ctx.roundRect(-24, -40, 48, 15, 8); ctx.fill();
     ctx.restore();
-
-    // Headlight & spinning wheels
-    ctx.fillStyle = '#FFF4B8';
-    ctx.beginPath(); ctx.arc(-206, 78, 14, 0, Math.PI * 2); ctx.fill();
     for (const wx of [-130, 130]) {
-      ctx.save();
-      ctx.translate(wx, 120);
-      ctx.rotate(t * 8);
+      ctx.save(); ctx.translate(wx, 120); ctx.rotate(t * 8);
       ctx.fillStyle = '#26303E'; ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#D8E4F0'; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#6C7D92'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(18, 0); ctx.moveTo(0, -18); ctx.lineTo(0, 18); ctx.stroke();
       ctx.restore();
     }
     ctx.restore();
   }
 
-  // ---------- 3D-SHADED EXPRESSIVE PIXAR-STYLE CARTOON ANIMALS ----------
-
+  // ---------- 3D-SHADED EXPRESSIVE CHARACTERS (MILI & AJU) ----------
   function drawGlossyEye(x, y, r, irisColor, blink, lookX = 0) {
-    ctx.save();
-    ctx.translate(x, y);
+    ctx.save(); ctx.translate(x, y);
     if (blink) {
       ctx.strokeStyle = '#2B211E'; ctx.lineWidth = 5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.arc(0, 2, r * 0.8, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
-      ctx.restore();
-      return;
+      ctx.restore(); return;
     }
-    // White sclera
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.ellipse(0, 0, r, r * 1.12, 0, 0, Math.PI * 2); ctx.fill();
-    // Shaded glossy iris
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 1.12, 0, 0, Math.PI * 2); ctx.fill();
     const ig = ctx.createRadialGradient(lookX, 4, 2, lookX, 0, r * 0.72);
     ig.addColorStop(0, irisColor); ig.addColorStop(1, '#1A1E26');
-    ctx.fillStyle = ig;
-    ctx.beginPath(); ctx.arc(lookX, 1, r * 0.68, 0, Math.PI * 2); ctx.fill();
-    // Pupil
-    ctx.fillStyle = '#12151C';
-    ctx.beginPath(); ctx.arc(lookX, 1, r * 0.36, 0, Math.PI * 2); ctx.fill();
-    // Double Pixar specular catchlights!
+    ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(lookX, 1, r * 0.68, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#12151C'; ctx.beginPath(); ctx.arc(lookX, 1, r * 0.36, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#FFFFFF';
     ctx.beginPath(); ctx.arc(lookX - r * 0.25, -r * 0.28, r * 0.24, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(lookX + r * 0.24, r * 0.24, r * 0.11, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
-  /**
-   * 🐰 Mili the Bunny Safety Officer (小兔安全官米粒)
-   * Soft 3D fur gradient, bouncy lop-ears, sky-blue safety vest + gold star, glossy blinking eyes, real lip-sync!
-   */
   function drawBunnyMili(opts) {
     const {
       x, y, scale = 1.0, facing = 1, t = 0,
-      talking = false, walking = false, holdStopSign = false, emotion = 'happy', lookX = 0
+      talking = false, walking = false, holdStopSign = false, holdProp = '', emotion = 'happy', lookX = 0, crouch = false
     } = opts;
-
     const bob = walking ? Math.abs(Math.sin(t * 7.2)) * -12 : Math.sin(t * 3.0) * 4;
     const blink = (t % 3.4) > 3.26;
     const earBounce = Math.sin(t * 5.2) * 0.08;
 
     ctx.save();
-    ctx.translate(x, y + bob);
-    ctx.scale(facing * scale, scale);
+    ctx.translate(x, y + bob + (crouch ? 46 : 0));
+    ctx.scale(facing * scale, scale * (crouch ? 0.88 : 1.0));
 
-    // Soft ground shadow
-    ctx.fillStyle = 'rgba(25, 42, 66, 0.22)';
-    ctx.beginPath(); ctx.ellipse(0, 12, 72, 18, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Cute hopping feet
-    const legA = walking ? Math.sin(t * 7.2) * 20 : -22;
-    const legB = walking ? Math.sin(t * 7.2 + Math.PI) * 20 : 22;
+    ctx.fillStyle = 'rgba(25, 42, 66, 0.22)'; ctx.beginPath(); ctx.ellipse(0, 12, 72, 18, 0, 0, Math.PI * 2); ctx.fill();
+    const legA = walking ? Math.sin(t * 7.2) * 20 : -22, legB = walking ? Math.sin(t * 7.2 + Math.PI) * 20 : 22;
     ctx.fillStyle = '#FFF5E6';
-    for (const lx of [legA, legB]) {
-      ctx.beginPath(); ctx.ellipse(lx, -6, 24, 15, 0, 0, Math.PI * 2); ctx.fill();
-    }
+    for (const lx of [legA, legB]) { ctx.beginPath(); ctx.ellipse(lx, -6, 24, 15, 0, 0, Math.PI * 2); ctx.fill(); }
 
-    // Body + Sky-blue Junior Safety Officer Vest!
     const bg = ctx.createRadialGradient(-16, -98, 12, 0, -90, 96);
     bg.addColorStop(0, '#58C4FF'); bg.addColorStop(1, '#1F80D6');
-    ctx.fillStyle = bg;
-    ctx.beginPath(); ctx.roundRect(-56, -158, 112, 138, 42); ctx.fill();
-    // White polo collar
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.moveTo(-26, -154); ctx.lineTo(0, -124); ctx.lineTo(26, -154); ctx.closePath(); ctx.fill();
-    // High-vis yellow safety stripes & golden star badge!
-    ctx.fillStyle = '#FFE46B';
-    ctx.fillRect(-52, -74, 104, 14);
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(-56, -158, 112, 138, 42); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(-26, -154); ctx.lineTo(0, -124); ctx.lineTo(26, -154); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFE46B'; ctx.fillRect(-52, -74, 104, 14);
     drawStar(24, -114, 16, '#FFD43B', 0, 1);
 
-    // Back arm
-    ctx.fillStyle = '#FFF5E6';
-    ctx.beginPath(); ctx.ellipse(-58, -114, 20, 38, 0.35, 0, Math.PI * 2); ctx.fill();
-
-    // Front arm (regular talking gesture)
-    if (!holdStopSign) {
-      ctx.save();
-      ctx.translate(48, -122);
-      ctx.rotate(talking ? -0.35 + Math.sin(t * 8) * 0.16 : -0.15);
-      ctx.fillStyle = '#FFF5E6';
-      ctx.beginPath(); ctx.ellipse(18, 10, 20, 42, -0.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFF5E6'; ctx.beginPath(); ctx.ellipse(-58, -114, 20, 38, 0.35, 0, Math.PI * 2); ctx.fill();
+    if (!holdStopSign && !holdProp) {
+      ctx.save(); ctx.translate(48, -122); ctx.rotate(talking ? -0.35 + Math.sin(t * 8) * 0.16 : -0.15);
+      ctx.fillStyle = '#FFF5E6'; ctx.beginPath(); ctx.ellipse(18, 10, 20, 42, -0.8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    // Cute 3D-shaded Bunny Head & Bouncy Ears!
-    ctx.save();
-    ctx.translate(0, -214);
-    // Long cream ears with soft pink inner shading
+    ctx.save(); ctx.translate(0, -214);
     for (const [side, ang] of [[-1, -0.24 - earBounce], [1, 0.24 + earBounce]]) {
-      ctx.save();
-      ctx.translate(side * 34, -56);
-      ctx.rotate(ang);
-      const eg = ctx.createLinearGradient(0, -90, 0, 10);
-      eg.addColorStop(0, '#FFFBF4'); eg.addColorStop(1, '#F2E3CE');
-      ctx.fillStyle = eg;
-      ctx.beginPath(); ctx.ellipse(0, -48, 22, 66, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FFBDD2';
-      ctx.beginPath(); ctx.ellipse(0, -44, 12, 46, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(side * 34, -56); ctx.rotate(ang);
+      ctx.fillStyle = '#FFFBF4'; ctx.beginPath(); ctx.ellipse(0, -48, 22, 66, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFBDD2'; ctx.beginPath(); ctx.ellipse(0, -44, 12, 46, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
-
-    // Soft 3D bunny head
     const hg = ctx.createRadialGradient(-20, -24, 16, 0, 0, 92);
     hg.addColorStop(0, '#FFFDF8'); hg.addColorStop(0.75, '#F9EDE0'); hg.addColorStop(1, '#E6D3BE');
-    ctx.fillStyle = hg;
-    ctx.beginPath(); ctx.ellipse(0, 0, 82, 74, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Rosy cheeks
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, 82, 74, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(255, 138, 168, 0.35)';
-    ctx.beginPath(); ctx.ellipse(-46, 18, 17, 10, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(46, 18, 17, 10, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Glossy Pixar Amber Eyes!
+    ctx.beginPath(); ctx.ellipse(-46, 18, 17, 10, 0, 0, Math.PI * 2); ctx.ellipse(46, 18, 17, 10, 0, 0, Math.PI * 2); ctx.fill();
     drawGlossyEye(-29, -8, 19, '#C7782E', blink, lookX);
     drawGlossyEye(29, -8, 19, '#C7782E', blink, lookX);
 
-    // Expressive eyebrows
     ctx.strokeStyle = '#8C6244'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
     if (emotion === 'worried') {
-      ctx.beginPath(); ctx.moveTo(-44, -32); ctx.lineTo(-16, -38); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(44, -32); ctx.lineTo(16, -38); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-44, -32); ctx.lineTo(-16, -38); ctx.moveTo(44, -32); ctx.lineTo(16, -38); ctx.stroke();
     } else {
       ctx.beginPath(); ctx.arc(-29, -28, 14, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
       ctx.beginPath(); ctx.arc(29, -28, 14, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
     }
-
-    // Pink button nose & lip-synced mouth!
-    ctx.fillStyle = '#FF7FA0';
-    ctx.beginPath(); ctx.ellipse(0, 12, 9, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FF7FA0'; ctx.beginPath(); ctx.ellipse(0, 12, 9, 6.5, 0, 0, Math.PI * 2); ctx.fill();
     if (talking) {
       const openH = 7 + Math.abs(Math.sin(t * 17.5)) * 14;
-      ctx.fillStyle = '#D9435A';
-      ctx.beginPath(); ctx.ellipse(0, 29, 14, openH, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FF9EB2';
-      ctx.beginPath(); ctx.ellipse(0, 29 + openH * 0.45, 9, openH * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#D9435A'; ctx.beginPath(); ctx.ellipse(0, 29, 14, openH, 0, 0, Math.PI * 2); ctx.fill();
     } else if (emotion === 'worried') {
-      ctx.strokeStyle = '#6E3B3B'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(0, 34, 10, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      ctx.strokeStyle = '#6E3B3B'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 34, 10, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
     } else {
-      ctx.strokeStyle = '#6E3B3B'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(0, 22, 14, 0.18, Math.PI - 0.18); ctx.stroke();
+      ctx.strokeStyle = '#6E3B3B'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 22, 14, 0.18, Math.PI - 0.18); ctx.stroke();
     }
-
+    // White wet towel over nose/mouth in fire escape scene!
+    if (holdProp === 'towel') {
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#85DCFF'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-30, 8, 60, 42, 14); ctx.fill(); ctx.stroke();
+    }
     ctx.restore();
 
-    // Draw STOP sign arm in foreground angled outward so the red 「停」 paddle is unmistakable!
     if (holdStopSign) {
-      ctx.save();
-      ctx.translate(56, -124);
-      ctx.rotate(-0.18 + Math.sin(t * 6) * 0.06);
-      ctx.fillStyle = '#FFF5E6';
-      ctx.beginPath(); ctx.ellipse(18, 4, 20, 40, -1.1, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(56, -124); ctx.rotate(-0.18 + Math.sin(t * 6) * 0.06);
+      ctx.fillStyle = '#FFF5E6'; ctx.beginPath(); ctx.ellipse(18, 4, 20, 40, -1.1, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#D99B52'; ctx.fillRect(46, -86, 11, 98);
       ctx.fillStyle = '#FF3B30'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.arc(51, -118, 44, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#FFFFFF'; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('停', 51, -116);
       ctx.restore();
+    } else if (holdProp === 'toothbrush') {
+      ctx.save(); ctx.translate(52, -130); ctx.rotate(-0.3 + Math.sin(t * 10) * 0.25);
+      ctx.fillStyle = '#FFF5E6'; ctx.beginPath(); ctx.ellipse(16, 4, 18, 36, -1.0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#36B5FF'; ctx.beginPath(); ctx.roundRect(22, -62, 14, 96, 7); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(10, -76, 26, 22, 6); ctx.fill();
+      ctx.restore();
     }
     ctx.restore();
   }
 
-  /**
-   * 🦊 Aju the Playful Little Fox (机灵小狐狸阿橘)
-   * Fluffy 3D-shaded orange fur, wagging white-tipped tail, mint-green hoodie + yellow backpack,
-   * glossy emerald eyes, real talking mouth, optional ice-cream cone & gold star sticker!
-   */
   function drawFoxAju(opts) {
     const {
       x, y, scale = 1.0, facing = 1, t = 0,
       talking = false, walking = false, emotion = 'happy',
-      hasStar = false, hasIceCream = false, lookX = 0
+      hasStar = false, hasIceCream = false, holdProp = '', lookX = 0, crouch = false
     } = opts;
-
     const bob = walking ? Math.abs(Math.sin(t * 7.6 + 0.8)) * -12 : Math.sin(t * 3.4 + 0.6) * 4;
     const blink = ((t + 1.4) % 3.8) > 3.66;
     const tailWag = Math.sin(t * 6.0) * 0.22;
 
     ctx.save();
-    ctx.translate(x, y + bob);
-    ctx.scale(facing * scale, scale);
+    ctx.translate(x, y + bob + (crouch ? 46 : 0));
+    ctx.scale(facing * scale, scale * (crouch ? 0.88 : 1.0));
 
-    // Shadow
-    ctx.fillStyle = 'rgba(25, 42, 66, 0.22)';
-    ctx.beginPath(); ctx.ellipse(0, 12, 74, 18, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Wagging fluffy white-tipped fox tail!
-    ctx.save();
-    ctx.translate(-44, -44);
-    ctx.rotate(-0.45 + tailWag);
+    ctx.fillStyle = 'rgba(25, 42, 66, 0.22)'; ctx.beginPath(); ctx.ellipse(0, 12, 74, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(-44, -44); ctx.rotate(-0.45 + tailWag);
     const tg = ctx.createLinearGradient(0, 0, -110, -50);
     tg.addColorStop(0, '#FF7A2F'); tg.addColorStop(0.68, '#FF9442'); tg.addColorStop(0.70, '#FFF8EE'); tg.addColorStop(1, '#FFFDF9');
     ctx.fillStyle = tg;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.bezierCurveTo(-50, -52, -118, -36, -124, -4);
-    ctx.bezierCurveTo(-110, 34, -42, 36, 0, 12);
-    ctx.closePath();
-    ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-50, -52, -118, -36, -124, -4); ctx.bezierCurveTo(-110, 34, -42, 36, 0, 12); ctx.closePath(); ctx.fill();
     ctx.restore();
 
-    // Feet
-    const legA = walking ? Math.sin(t * 7.6) * 20 : -20;
-    const legB = walking ? Math.sin(t * 7.6 + Math.PI) * 20 : 20;
+    const legA = walking ? Math.sin(t * 7.6) * 20 : -20, legB = walking ? Math.sin(t * 7.6 + Math.PI) * 20 : 20;
     ctx.fillStyle = '#3A2E2B';
-    for (const lx of [legA, legB]) {
-      ctx.beginPath(); ctx.ellipse(lx, -6, 22, 14, 0, 0, Math.PI * 2); ctx.fill();
-    }
+    for (const lx of [legA, legB]) { ctx.beginPath(); ctx.ellipse(lx, -6, 22, 14, 0, 0, Math.PI * 2); ctx.fill(); }
 
-    // Yellow mini backpack peeking behind shoulder
-    ctx.fillStyle = '#FFD43B';
-    ctx.beginPath(); ctx.roundRect(-64, -148, 38, 86, 16); ctx.fill();
-
-    // Mint-green hoodie body!
+    ctx.fillStyle = '#FFD43B'; ctx.beginPath(); ctx.roundRect(-64, -148, 38, 86, 16); ctx.fill();
     const hg = ctx.createRadialGradient(-12, -104, 10, 0, -90, 96);
     hg.addColorStop(0, '#72E8B5'); hg.addColorStop(1, '#31B883');
-    ctx.fillStyle = hg;
-    ctx.beginPath(); ctx.roundRect(-52, -154, 104, 134, 40); ctx.fill();
-    // Backpack straps
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.roundRect(-52, -154, 104, 134, 40); ctx.fill();
     ctx.strokeStyle = '#FFB82E'; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.moveTo(-34, -146); ctx.lineTo(-34, -68); ctx.moveTo(34, -146); ctx.lineTo(34, -68); ctx.stroke();
-    if (hasStar) {
-      drawStar(0, -102, 22, '#FFD43B', Math.sin(t * 4) * 0.15, 1);
-    }
+    if (hasStar) drawStar(0, -102, 22, '#FFD43B', Math.sin(t * 4) * 0.15, 1);
 
-    // Front arm (excited pointing OR holding strawberry ice-cream cone!)
-    ctx.save();
-    ctx.translate(44, -116);
+    ctx.save(); ctx.translate(44, -116);
     ctx.rotate(emotion === 'excited' ? -0.75 + Math.sin(t * 9) * 0.15 : (talking ? -0.35 + Math.sin(t * 8) * 0.16 : -0.1));
-    ctx.fillStyle = '#FF8338';
-    ctx.beginPath(); ctx.ellipse(18, 8, 19, 38, -0.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FF8338'; ctx.beginPath(); ctx.ellipse(18, 8, 19, 38, -0.8, 0, Math.PI * 2); ctx.fill();
     if (hasIceCream) {
-      ctx.fillStyle = '#E5A35A';
-      ctx.beginPath(); ctx.moveTo(28, -16); ctx.lineTo(54, -16); ctx.lineTo(41, 22); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#FF8AB8';
-      ctx.beginPath(); ctx.arc(41, -24, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#E5A35A'; ctx.beginPath(); ctx.moveTo(28, -16); ctx.lineTo(54, -16); ctx.lineTo(41, 22); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FF8AB8'; ctx.beginPath(); ctx.arc(41, -24, 18, 0, Math.PI * 2); ctx.fill();
+    } else if (holdProp === 'toothbrush') {
+      ctx.fillStyle = '#FF6B6B'; ctx.beginPath(); ctx.roundRect(24, -46, 14, 82, 7); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(14, -56, 24, 20, 6); ctx.fill();
     }
     ctx.restore();
 
-    // Cute 3D-shaded Fox Head!
-    ctx.save();
-    ctx.translate(0, -210);
-    // Pointed fluffy fox ears
+    ctx.save(); ctx.translate(0, -210);
     for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.translate(side * 46, -46);
-      ctx.rotate(side * 0.32);
-      ctx.fillStyle = '#FF7B2E';
-      ctx.beginPath(); ctx.moveTo(-26, 20); ctx.lineTo(0, -56); ctx.lineTo(26, 20); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#FFF0D6';
-      ctx.beginPath(); ctx.moveTo(-14, 14); ctx.lineTo(0, -34); ctx.lineTo(14, 14); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(side * 46, -46); ctx.rotate(side * 0.32);
+      ctx.fillStyle = '#FF7B2E'; ctx.beginPath(); ctx.moveTo(-26, 20); ctx.lineTo(0, -56); ctx.lineTo(26, 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFF0D6'; ctx.beginPath(); ctx.moveTo(-14, 14); ctx.lineTo(0, -34); ctx.lineTo(14, 14); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
-
-    // Round fluffy orange fox head with cream lower cheeks!
     const fg = ctx.createRadialGradient(-20, -24, 14, 0, 0, 94);
     fg.addColorStop(0, '#FFA354'); fg.addColorStop(0.75, '#FF7629'); fg.addColorStop(1, '#D95318');
-    ctx.fillStyle = fg;
-    ctx.beginPath(); ctx.ellipse(0, 0, 86, 70, 0, 0, Math.PI * 2); ctx.fill();
-    // Cream cheek fluff
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(0, 0, 86, 70, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#FFF5E4';
-    ctx.beginPath(); ctx.ellipse(-46, 24, 38, 28, -0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(46, 24, 38, 28, 0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(0, 30, 42, 30, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Glossy Pixar Emerald Eyes!
+    ctx.beginPath(); ctx.ellipse(-46, 24, 38, 28, -0.2, 0, Math.PI * 2); ctx.ellipse(46, 24, 38, 28, 0.2, 0, Math.PI * 2); ctx.ellipse(0, 30, 42, 30, 0, 0, Math.PI * 2); ctx.fill();
     drawGlossyEye(-29, -8, 19, '#23A86B', blink, lookX);
     drawGlossyEye(29, -8, 19, '#23A86B', blink, lookX);
-
-    // Cute dark button nose & real lip-sync mouth!
-    ctx.fillStyle = '#2B1F1B';
-    ctx.beginPath(); ctx.ellipse(0, 12, 10, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2B1F1B'; ctx.beginPath(); ctx.ellipse(0, 12, 10, 7, 0, 0, Math.PI * 2); ctx.fill();
     if (talking) {
       const openH = 7 + Math.abs(Math.sin(t * 18.2)) * 15;
-      ctx.fillStyle = '#D9435A';
-      ctx.beginPath(); ctx.ellipse(0, 30, 14, openH, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FF9EB2';
-      ctx.beginPath(); ctx.ellipse(0, 30 + openH * 0.45, 9, openH * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#D9435A'; ctx.beginPath(); ctx.ellipse(0, 30, 14, openH, 0, 0, Math.PI * 2); ctx.fill();
     } else if (emotion === 'worried') {
-      ctx.fillStyle = '#D9435A';
-      ctx.beginPath(); ctx.arc(0, 30, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#D9435A'; ctx.beginPath(); ctx.arc(0, 30, 11, 0, Math.PI * 2); ctx.fill();
     } else {
-      ctx.strokeStyle = '#5A2E20'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(0, 22, 15, 0.15, Math.PI - 0.15); ctx.stroke();
+      ctx.strokeStyle = '#5A2E20'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 22, 15, 0.15, Math.PI - 0.15); ctx.stroke();
     }
-
+    if (holdProp === 'towel') {
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#85DCFF'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-30, 8, 60, 42, 14); ctx.fill(); ctx.stroke();
+    }
     ctx.restore();
     ctx.restore();
   }
 
-  // ---------- SCENE CHOREOGRAPHIES ----------
+  // ---------- SCENE DISPATCHER (ALL 10+ EPISODE ACTIONS!) ----------
   function drawArtBackdrop(img, p) {
     const zoom = 1.03 + 0.10 * easeInOut(p);
     const ar = img.width / img.height, tar = W / H;
     let dw = W, dh = H;
     if (ar > tar) { dh = H; dw = H * ar; } else { dw = W; dh = W / ar; }
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.scale(zoom, zoom);
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom);
     ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
     ctx.restore();
   }
 
-  function renderSceneAction(scene, localT, dur, globalT, activeSpeaker) {
+  function renderSceneAction(act, localT, dur, globalT, activeSpeaker, img = null) {
     const p = clamp(localT / Math.max(0.1, dur), 0, 1);
-    const img = ART_CACHE[scene.image_url];
-    if (img) {
-      drawArtBackdrop(img, p);
-      return;
-    }
+    if (img) { drawArtBackdrop(img, p); return; }
 
-    const act = scene.scene_action || 'crosswalk_temptation';
+    switch (act) {
+      case 'crosswalk_temptation':
+        drawAnimalCityBackdrop(globalT, { roadY: 1210 });
+        drawTrafficLight(910, 880, 'red', globalT);
+        drawIceCreamTruck(760, 1150, 0.88, globalT);
+        drawFoxAju({ x: lerp(390, 565, easeOut(p)), y: 1580, scale: 1.24, facing: 1, t: globalT, walking: p < 0.72, talking: activeSpeaker === 'aju', emotion: 'excited', lookX: 5 });
+        drawBunnyMili({ x: lerp(180, 320, easeOut(p)), y: 1595, scale: 1.26, facing: 1, t: globalT, walking: p < 0.72, talking: activeSpeaker === 'mili', emotion: 'worried', holdStopSign: p > 0.55, lookX: 5 });
+        break;
 
-    if (act === 'crosswalk_temptation') {
-      drawAnimalCityBackdrop(globalT, { roadY: 1210 });
-      drawTrafficLight(910, 880, 'red', globalT);
-      drawIceCreamTruck(760, 1150, 0.88, globalT);
-      // Aju excitedly steps toward crosswalk pointing at ice-cream truck; Mili reaches out worried!
-      drawFoxAju({
-        x: lerp(390, 565, easeOut(p)), y: 1580, scale: 1.24, facing: 1, t: globalT,
-        walking: p < 0.72, talking: activeSpeaker === 'aju', emotion: 'excited', lookX: 5
-      });
-      drawBunnyMili({
-        x: lerp(180, 320, easeOut(p)), y: 1595, scale: 1.26, facing: 1, t: globalT,
-        walking: p < 0.72, talking: activeSpeaker === 'mili', emotion: 'worried', holdStopSign: p > 0.55, lookX: 5
-      });
-    } else if (act === 'bus_stop_warning') {
-      drawAnimalCityBackdrop(globalT, { roadY: 1210 });
-      drawTrafficLight(910, 880, 'red', globalT);
-      // Yellow Animal City Bear Bus smoothly drives across the crosswalk!
-      const busX = lerp(W + 300, 560, easeOut(clamp(p * 1.4, 0, 1)));
-      drawBearBus(busX, 1235, 1.05, globalT, activeSpeaker === 'dongdong');
-      // Mili holds big glowing red STOP sign in front of startled Aju on near sidewalk!
-      drawBunnyMili({
-        x: 360, y: 1620, scale: 1.32, facing: 1, t: globalT,
-        talking: activeSpeaker === 'mili', holdStopSign: true, emotion: 'happy', lookX: 4
-      });
-      drawFoxAju({
-        x: 190, y: 1625, scale: 1.24, facing: 1, t: globalT,
-        talking: activeSpeaker === 'aju', emotion: 'worried', lookX: 5
-      });
-    } else if (act === 'green_light_cross') {
-      drawAnimalCityBackdrop(globalT, { roadY: 1210 });
-      // Traffic light switches RED -> YELLOW -> GREEN!
-      const light = p < 0.16 ? 'yellow' : 'green';
-      drawTrafficLight(910, 880, light, globalT);
-      // Bear bus politely parked waiting behind stop line
-      drawBearBus(840, 1210, 0.82, globalT, activeSpeaker === 'dongdong');
-      // Mili & Aju look left and right, then walk safely hand-in-hand across the zebra stripes!
-      const lookDir = p < 0.48 ? Math.sin(globalT * 4.2) * 7 : 0;
-      const walkProg = easeInOut(clamp((p - 0.42) / 0.58, 0, 1));
-      const yPos = lerp(1615, 1345, walkProg);
-      const sc = lerp(1.28, 1.06, walkProg);
-      drawBunnyMili({
-        x: lerp(380, 420, walkProg), y: yPos, scale: sc, facing: 1, t: globalT,
-        walking: walkProg > 0.02, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: lookDir
-      });
-      drawFoxAju({
-        x: lerp(575, 595, walkProg), y: yPos, scale: sc * 0.96, facing: -1, t: globalT,
-        walking: walkProg > 0.02, talking: activeSpeaker === 'aju', emotion: 'happy', lookX: lookDir
-      });
-    } else {
-      // Celebratory sunny reward plaza (star_reward / default)!
-      drawAnimalCityBackdrop(globalT, { roadY: 1310, skyWarmth: 1 });
-      // Sparkling celebration stars drifting in background
-      for (const sp of sparkles) {
-        const tw = 0.45 + 0.55 * Math.sin(globalT * sp.speed + sp.phase);
-        const sy = (sp.y - globalT * 28 + H) % 1400 + 100;
-        drawStar(sp.x, sy, sp.size * tw, sp.color, globalT * 1.4 + sp.phase, 0.85 * tw);
+      case 'bus_stop_warning':
+        drawAnimalCityBackdrop(globalT, { roadY: 1210 });
+        drawTrafficLight(910, 880, 'red', globalT);
+        drawBearBus(lerp(W + 300, 560, easeOut(clamp(p * 1.4, 0, 1))), 1235, 1.05, globalT, activeSpeaker === 'dongdong');
+        drawBunnyMili({ x: 360, y: 1620, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', holdStopSign: true, emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 190, y: 1625, scale: 1.24, facing: 1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'worried', lookX: 5 });
+        break;
+
+      case 'green_light_cross': {
+        drawAnimalCityBackdrop(globalT, { roadY: 1210 });
+        drawTrafficLight(910, 880, p < 0.16 ? 'yellow' : 'green', globalT);
+        drawBearBus(840, 1210, 0.82, globalT, activeSpeaker === 'dongdong');
+        const lookDir = p < 0.48 ? Math.sin(globalT * 4.2) * 7 : 0;
+        const wp = easeInOut(clamp((p - 0.42) / 0.58, 0, 1));
+        drawBunnyMili({ x: lerp(380, 420, wp), y: lerp(1615, 1345, wp), scale: lerp(1.28, 1.06, wp), facing: 1, t: globalT, walking: wp > 0.02, talking: activeSpeaker === 'mili', lookX: lookDir });
+        drawFoxAju({ x: lerp(575, 595, wp), y: lerp(1615, 1345, wp), scale: lerp(1.22, 1.02, wp), facing: -1, t: globalT, walking: wp > 0.02, talking: activeSpeaker === 'aju', lookX: lookDir });
+        break;
       }
-      drawBunnyMili({
-        x: 345, y: 1620, scale: 1.32, facing: 1, t: globalT,
-        talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4
-      });
-      drawFoxAju({
-        x: 645, y: 1620, scale: 1.28, facing: -1, t: globalT,
-        talking: activeSpeaker === 'aju', emotion: 'happy', hasStar: true, hasIceCream: true, lookX: -4
-      });
+
+      case 'bathroom_germs':
+        drawBathroomBackdrop(globalT, false, true);
+        drawBunnyMili({ x: 330, y: 1610, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', holdProp: 'toothbrush', emotion: 'worried', lookX: 4 });
+        drawFoxAju({ x: 670, y: 1615, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'worried', lookX: -4 });
+        break;
+
+      case 'bathroom_brush':
+        drawBathroomBackdrop(globalT, true, false);
+        drawBunnyMili({ x: 350, y: 1610, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', holdProp: 'toothbrush', emotion: 'happy', lookX: 3 });
+        drawFoxAju({ x: 660, y: 1615, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', holdProp: 'toothbrush', emotion: 'happy', lookX: -3 });
+        break;
+
+      case 'wash_hands':
+        drawBathroomBackdrop(globalT, true, p < 0.45);
+        drawBunnyMili({ x: 340, y: 1610, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 650, y: 1615, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: p < 0.45 ? 'worried' : 'happy', lookX: -4 });
+        break;
+
+      case 'park_stranger':
+        drawParkBackdrop(globalT, 'stranger');
+        drawBunnyMili({ x: lerp(170, 315, easeOut(p)), y: 1605, scale: 1.30, facing: 1, t: globalT, walking: p < 0.5, talking: activeSpeaker === 'mili', holdStopSign: true, emotion: 'worried', lookX: 5 });
+        drawFoxAju({ x: lerp(490, 440, easeOut(p)), y: 1615, scale: 1.24, facing: 1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'worried', lookX: 5 });
+        break;
+
+      case 'trash_sorting':
+        drawTrashSortingBackdrop(globalT);
+        drawBunnyMili({ x: 330, y: 1615, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: lerp(690, 620, easeInOut(p)), y: 1615, scale: 1.26, facing: -1, t: globalT, walking: p < 0.6, talking: activeSpeaker === 'aju', emotion: 'excited', lookX: -4 });
+        break;
+
+      case 'veggie_table':
+        drawDiningBackdrop(globalT);
+        drawBunnyMili({ x: 315, y: 1620, scale: 1.30, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 700, y: 1620, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: p < 0.4 ? 'worried' : 'happy', lookX: -4 });
+        break;
+
+      case 'living_room_danger':
+        drawLivingRoomBackdrop(globalT, false);
+        drawBunnyMili({ x: 320, y: 1615, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', holdStopSign: true, emotion: 'worried', lookX: 5 });
+        drawFoxAju({ x: 580, y: 1620, scale: 1.26, facing: 1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'worried', lookX: 5 });
+        break;
+
+      case 'living_room_safe':
+        drawLivingRoomBackdrop(globalT, true);
+        drawBunnyMili({ x: 340, y: 1615, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 640, y: 1620, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', hasStar: true, emotion: 'happy', lookX: -4 });
+        break;
+
+      case 'starry_bedroom':
+        drawStarryBedroomBackdrop(globalT);
+        drawBunnyMili({ x: 335, y: 1615, scale: 1.30, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 655, y: 1620, scale: 1.26, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'happy', lookX: -4 });
+        break;
+
+      case 'elevator_hall':
+        drawElevatorBackdrop(globalT);
+        drawBunnyMili({ x: 345, y: 1615, scale: 1.30, facing: 1, t: globalT, talking: activeSpeaker === 'mili', holdStopSign: p < 0.55, emotion: p < 0.45 ? 'worried' : 'happy', lookX: 4 });
+        drawFoxAju({ x: 655, y: 1620, scale: 1.26, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: p < 0.45 ? 'excited' : 'happy', lookX: -4 });
+        break;
+
+      case 'playground_share':
+        drawParkBackdrop(globalT, 'playground');
+        drawBunnyMili({ x: 340, y: 1615, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 655, y: 1620, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'happy', lookX: -4 });
+        break;
+
+      case 'fire_escape':
+        drawFireSafetyBackdrop(globalT, true);
+        drawBunnyMili({ x: lerp(230, 440, easeInOut(p)), y: 1615, scale: 1.28, facing: 1, t: globalT, walking: true, crouch: true, holdProp: 'towel', talking: activeSpeaker === 'mili', emotion: 'worried', lookX: 5 });
+        drawFoxAju({ x: lerp(420, 640, easeInOut(p)), y: 1620, scale: 1.24, facing: 1, t: globalT, walking: true, crouch: true, holdProp: 'towel', talking: activeSpeaker === 'aju', emotion: 'worried', lookX: 5 });
+        break;
+
+      default: // star_reward celebratory plaza
+        drawAnimalCityBackdrop(globalT, { roadY: 1310, skyWarmth: 1, showCrosswalk: false });
+        for (const sp of sparkles) {
+          const tw = 0.45 + 0.55 * Math.sin(globalT * sp.speed + sp.phase);
+          const sy = (sp.y - globalT * 28 + H) % 1400 + 100;
+          drawStar(sp.x, sy, sp.size * tw, sp.color, globalT * 1.4 + sp.phase, 0.85 * tw);
+        }
+        drawBunnyMili({ x: 345, y: 1620, scale: 1.32, facing: 1, t: globalT, talking: activeSpeaker === 'mili', emotion: 'happy', lookX: 4 });
+        drawFoxAju({ x: 645, y: 1620, scale: 1.28, facing: -1, t: globalT, talking: activeSpeaker === 'aju', emotion: 'happy', hasStar: true, hasIceCream: act === 'star_reward_icecream', lookX: -4 });
+        break;
     }
   }
 
   // ---------- COLORFUL KIDS DOUYIN UI & SPEAKER SUBTITLES ----------
   function drawHeader(ep, scene, sceneIdx, totalScenes, globalProgress) {
     ctx.save();
-    // Rounded rainbow-gold progress bar
     const barY = 74;
     ctx.fillStyle = 'rgba(18, 42, 74, 0.38)';
     ctx.beginPath(); ctx.roundRect(SAFE_L, barY, SAFE_W, 12, 99); ctx.fill();
@@ -764,7 +902,6 @@
     ctx.fillStyle = pg;
     ctx.beginPath(); ctx.roundRect(SAFE_L, barY, Math.max(16, SAFE_W * clamp(globalProgress, 0, 1)), 12, 99); ctx.fill();
 
-    // Cheerful glossy series pill badge (top-left inside safe zone)
     const label = `🐾 ${ep.series_tag} · ${ep.episode_num}`;
     ctx.font = `800 30px ${FONT}`;
     const lw = ctx.measureText(label).width + 48;
@@ -774,7 +911,6 @@
     ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(label, SAFE_L + 24, 138);
 
-    // Chapter tag on top-right
     const chap = scene.chapter_tag || `${sceneIdx + 1}/${totalScenes}`;
     ctx.font = `700 28px ${FONT}`;
     const cw = ctx.measureText(chap).width + 38;
@@ -800,27 +936,24 @@
       ctx.fillStyle = 'rgba(255, 252, 242, 0.94)';
       ctx.strokeStyle = '#FF8A3D'; ctx.lineWidth = 6;
       ctx.shadowColor = 'rgba(18, 42, 74, 0.35)'; ctx.shadowBlur = 24;
-      ctx.beginPath(); ctx.roundRect(-385, -96, 770, 192, 34); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-395, -96, 790, 192, 34); ctx.fill(); ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.font = `900 58px ${FONT}`; ctx.fillStyle = '#1C3557';
+      ctx.font = `900 56px ${FONT}`; ctx.fillStyle = '#1C3557';
       ctx.fillText(ov.big_title || ep.lesson_topic, 0, -24);
       ctx.font = `700 32px ${FONT}`; ctx.fillStyle = '#FF6B2B';
       ctx.fillText(ov.subtitle || '🐰 米粒 × 🦊 阿橘 陪你学安全', 0, 44);
     } else if (ov.kind === 'safety_checklist') {
       const tips = ov.tips || ep.safety_tips || [];
-      const vis = easeOutBack(clamp(localT / 0.6, 0, 1));
       ctx.globalAlpha = clamp(localT / 0.35, 0, 1);
-      const y0 = 246;
-      const cardH = 510;
+      const y0 = 246, cardH = 516;
       ctx.fillStyle = 'rgba(255, 253, 245, 0.94)';
       ctx.strokeStyle = '#FFB830'; ctx.lineWidth = 6;
       ctx.shadowColor = 'rgba(18, 42, 74, 0.32)'; ctx.shadowBlur = 26;
       ctx.beginPath(); ctx.roundRect(SAFE_L + 16, y0, SAFE_W - 32, cardH, 34); ctx.fill(); ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // Header ribbon
       ctx.fillStyle = '#FF7A33';
-      ctx.beginPath(); ctx.roundRect(SAFE_CX - 230, y0 - 28, 460, 66, 99); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(SAFE_CX - 235, y0 - 28, 470, 66, 99); ctx.fill();
       ctx.font = `900 36px ${FONT}`; ctx.fillStyle = '#FFFFFF';
       ctx.fillText(ov.card_title || '⭐ 动物城安全小口诀 ⭐', SAFE_CX, y0 + 6);
 
@@ -834,20 +967,18 @@
         ctx.fillStyle = '#FFF5E1';
         ctx.strokeStyle = pillColors[idx % 3]; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.roundRect(-365, -42, 730, 84, 22); ctx.fill(); ctx.stroke();
-        // Number circle
         ctx.fillStyle = pillColors[idx % 3];
         ctx.beginPath(); ctx.arc(-314, 0, 26, 0, Math.PI * 2); ctx.fill();
         ctx.font = `900 30px ${FONT}`; ctx.fillStyle = '#FFFFFF';
         ctx.fillText(String(idx + 1), -314, 2);
         ctx.textAlign = 'left';
-        ctx.font = `800 35px ${FONT}`; ctx.fillStyle = '#1E3454';
+        ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#1E3454';
         ctx.fillText(tip, -270, 2);
         ctx.restore();
       });
 
-      // Bottom warm parent CTA pill (auto-sized with generous padding!)
       const cta = ep.cta_text || '点赞收藏，陪宝贝养成好习惯！';
-      ctx.font = `800 30px ${FONT}`;
+      ctx.font = `800 29px ${FONT}`;
       const ctaW = Math.min(SAFE_W - 84, ctx.measureText(cta).width + 68);
       ctx.fillStyle = '#2EA3F2';
       ctx.beginPath(); ctx.roundRect(SAFE_CX - ctaW / 2, y0 + cardH - 78, ctaW, 58, 99); ctx.fill();
@@ -884,15 +1015,10 @@
     const cy = 1495;
     const bx = SAFE_CX - boxW / 2, by = cy - boxH / 2;
 
-    // Glossy dark-navy rounded speech pill (high contrast over sunny sky/road!)
     ctx.fillStyle = 'rgba(18, 34, 58, 0.90)';
-    ctx.strokeStyle = activeCap.badge_color || '#FF7A33';
-    ctx.lineWidth = 4.5;
-    ctx.shadowColor = 'rgba(10, 24, 46, 0.45)'; ctx.shadowBlur = 18;
+    ctx.strokeStyle = activeCap.badge_color || '#FF7A33'; ctx.lineWidth = 4.5;
     ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 24); ctx.fill(); ctx.stroke();
-    ctx.shadowBlur = 0;
 
-    // Color-coded Character Name Tag perched on top-left of speech pill!
     const tag = `${activeCap.badge_emoji || '✨'} ${activeCap.speaker_name}`;
     ctx.font = `800 28px ${FONT}`;
     const tw = ctx.measureText(tag).width + 34;
@@ -901,9 +1027,7 @@
     ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
     ctx.fillText(tag, bx + 24 + tw / 2, by - 2);
 
-    // Crisp bright white dialogue text
-    ctx.font = `900 46px ${FONT}`;
-    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#FFFFFF';
     shown.forEach((ln, idx) => ctx.fillText(ln, SAFE_CX, by + 26 + (idx + 0.5) * lineH));
     ctx.restore();
   }
@@ -936,19 +1060,16 @@
     const activeSpeaker = activeCap ? activeCap.speaker : '';
 
     ctx.clearRect(0, 0, W, H);
-    renderSceneAction(cur.spec, localT, cur.duration, t, activeSpeaker);
+    renderSceneAction(cur.spec.scene_action, localT, cur.duration, t, activeSpeaker, ART_CACHE[cur.spec.image_url]);
     drawHeader(TIMELINE.episode, cur.spec, sIdx, scenes.length, t / Math.max(0.01, totalDur));
     drawSceneCard(TIMELINE.episode, cur.spec, localT);
     drawSpeakerSubtitles(activeCap, localT);
 
-    // Cheerful soft white-cloud flash dissolve between scenes
-    const transHalf = 0.25;
+    const transHalf = 0.24;
     if (sIdx > 0 && localT < transHalf) {
-      const a = 1 - localT / transHalf;
-      ctx.fillStyle = `rgba(255, 250, 236, ${a * 0.85})`; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = `rgba(255, 250, 236, ${(1 - localT / transHalf) * 0.82})`; ctx.fillRect(0, 0, W, H);
     } else if (sIdx < scenes.length - 1 && (cur.duration - localT) < transHalf) {
-      const a = 1 - (cur.duration - localT) / transHalf;
-      ctx.fillStyle = `rgba(255, 250, 236, ${a * 0.85})`; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = `rgba(255, 250, 236, ${(1 - (cur.duration - localT) / transHalf) * 0.82})`; ctx.fillRect(0, 0, W, H);
     }
   };
 
@@ -958,48 +1079,38 @@
     if (img) {
       drawArtBackdrop(img, 0.3);
     } else {
-      drawAnimalCityBackdrop(1.8, { roadY: 1210, skyWarmth: 1 });
-      drawTrafficLight(910, 880, 'red', 1.8);
-      drawBearBus(820, 1220, 0.92, 1.8, false);
-      drawBunnyMili({ x: 350, y: 1615, scale: 1.42, facing: 1, t: 1.8, holdStopSign: true, emotion: 'happy', lookX: 4 });
-      drawFoxAju({ x: 670, y: 1620, scale: 1.36, facing: -1, t: 1.8, emotion: 'excited', lookX: -4 });
+      // Render THIS episode's own unique themed scene as its custom 9:16 cover!
+      const coverAct = episode.cover_scene_action || 'crosswalk_temptation';
+      renderSceneAction(coverAct, 2.2, 8.0, 2.2, '', null);
     }
 
-    // Top bright sky readability scrim
     const topV = ctx.createLinearGradient(0, 0, 0, 560);
-    topV.addColorStop(0, 'rgba(20, 44, 78, 0.72)'); topV.addColorStop(1, 'rgba(20, 44, 78, 0)');
+    topV.addColorStop(0, 'rgba(18, 38, 68, 0.78)'); topV.addColorStop(1, 'rgba(18, 38, 68, 0)');
     ctx.fillStyle = topV; ctx.fillRect(0, 0, W, 560);
 
-    // Top badge pill
     const badge = `🐾 ${episode.cover_badge} · ${episode.episode_num}`;
     ctx.font = `900 36px ${FONT}`;
     const bw = ctx.measureText(badge).width + 58;
-    ctx.fillStyle = '#FF7A33';
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
+    ctx.fillStyle = '#FF7A33'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect((W - bw) / 2, 118, bw, 68, 99); ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#FFFFFF'; ctx.fillText(badge, W / 2, 154);
 
-    // Massive bubbly Pixar-style outlined title!
     const lines = (episode.cover_title || episode.title).split('\n');
-    ctx.font = `900 96px ${FONT}`;
+    ctx.font = `900 92px ${FONT}`;
     let ty = 304;
     lines.slice(0, 3).forEach((ln, idx) => {
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 18;
-      ctx.strokeStyle = '#1B365D';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 18; ctx.strokeStyle = '#1B365D';
       ctx.strokeText(ln, W / 2, ty);
       ctx.fillStyle = idx === 0 ? '#FFFFFF' : '#FFE066';
       ctx.fillText(ln, W / 2, ty);
-      ty += 118;
+      ty += 116;
     });
 
-    // Bottom warm pill
     const sub = episode.cover_subtitle || '🐰 米粒 × 🦊 阿橘 动物城儿童安全动画';
-    ctx.font = `800 40px ${FONT}`;
-    const sw = Math.min(W - 96, ctx.measureText(sub).width + 82);
-    ctx.fillStyle = 'rgba(20, 44, 78, 0.90)';
-    ctx.strokeStyle = '#FFE066'; ctx.lineWidth = 4;
+    ctx.font = `800 38px ${FONT}`;
+    const sw = Math.min(W - 92, ctx.measureText(sub).width + 82);
+    ctx.fillStyle = 'rgba(20, 44, 78, 0.92)'; ctx.strokeStyle = '#FFE066'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect((W - sw) / 2, H - 290, sw, 84, 99); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#FFFFFF'; ctx.fillText(sub, W / 2, H - 247);
   };

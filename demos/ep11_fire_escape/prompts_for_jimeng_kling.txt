@@ -1,0 +1,24 @@
+=== 动物城儿童动画 · 3D 皮克斯分镜提示词表：《消防逃生小卫士》 ===
+说明：如需在即梦/可灵网页端手动生成电影级 3D 片段，可直接复制下方每幕的【生图提示词】与【动态运镜提示词】；
+      生成 MP4 后放入 assets/ep11_fire_escape/clips/<scene_id>.mp4，再运行 run_pipeline.py 即可自动多角色配音+字幕封装！
+
+【第 1 幕】scene_01_drill (第1幕 · 消防演习警报)
+  出场角色: aju, mili
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack; Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Animal City fire safety drill plaza with bright red 119 fire truck, glowing green emergency exit sign, drifting smoke near ceiling, and Mili and Aju crouching low holding white wet towels over their noses.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    The red 119 fire truck siren flashes while smoke drifts high overhead and Mili leads Aju crouching low with wet towels toward the glowing green exit sign.
+
+【第 2 幕】scene_02_119 (第2幕 · 不坐电梯打119)
+  出场角色: mili, dongdong, aju
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Dongdong, a friendly giant gentle brown bear bus driver with warm round eyes, wearing a neat navy-blue bus driver cap, light-blue collared shirt, and cheerful red bow tie; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack. Mili and Aju arriving safely near the friendly red 119 fire truck under the glowing green exit sign.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Mili and Aju walk steadily crouching low past the glowing green exit sign toward safety near the 119 fire truck.
+
+【第 3 幕】scene_03_tips (第3幕 · 消防安全口诀)
+  出场角色: mili, narrator
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Sunny Animal City plaza celebration with golden stars around proud fire-safety heroes Mili and Aju.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Golden stars shimmer across the sunny plaza as Mili pins a hero badge onto beaming Aju.

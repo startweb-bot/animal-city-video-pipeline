@@ -1,0 +1,26 @@
+{
+  "slug": "ep02_brush_teeth",
+  "lesson_topic": "刷牙大作战",
+  "title": "小狐狸吃完糖不刷牙，牙齿里竟藏着糖果小怪兽？《刷牙大作战》",
+  "caption": "孩子晚上总不肯刷牙？让小兔米粒和小狐狸阿橘用趣味动物城动画，教会宝贝「画圈刷牙法」，打败糖果小怪兽！AI辅助制作",
+  "hashtags": [
+    "儿童好习惯",
+    "宝宝刷牙",
+    "儿童动画",
+    "育儿启蒙",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 36.14,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T14:59:19.113961+00:00"
+}

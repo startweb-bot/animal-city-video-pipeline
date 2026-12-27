@@ -1,0 +1,14 @@
+=== 动物城安全小课堂 · 抖音发布包检查清单 ===
+课程主题: 《安全乘梯不蹦跳》
+渲染模式: cartoon_preview
+视频文件: video.mp4 (42.6s, 1080x1920 9:16)
+封面图片: cover.jpg
+字幕文件: subtitles.srt (已硬烧录至抖音安全区)
+
+【建议标题/正文】
+带娃坐电梯千万叮嘱这3件事：不蹦跳、不手扶门缝、不乱按楼层按钮！小兔米粒用动物城动画让孩子一眼记住！AI辅助制作 #电梯安全 #儿童安全教育 #公共安全 #儿童动画 #动物城安全小课堂 #育儿启蒙
+
+【3D 电影级画质升级提示】
+如想把本集一键升级为即梦/可灵 3D 皮克斯画质，可配置 VIDEO_API_KEY + IMAGE_API_KEY 自动生成，
+或直接复制同目录 prompts_for_jimeng_kling.txt 到即梦/可灵网页端生成 4 段视频，
+放入 assets/ep09_elevator_safety/clips/<scene_id>.mp4 后重新运行 run_pipeline.py！

@@ -1,0 +1,26 @@
+{
+  "slug": "ep09_elevator_safety",
+  "lesson_topic": "安全乘梯不蹦跳",
+  "title": "在电梯里蹦蹦跳跳、用手挡电梯门有多危险？儿童安全乘梯必看！",
+  "caption": "带娃坐电梯千万叮嘱这3件事：不蹦跳、不手扶门缝、不乱按楼层按钮！小兔米粒用动物城动画让孩子一眼记住！AI辅助制作",
+  "hashtags": [
+    "电梯安全",
+    "儿童安全教育",
+    "公共安全",
+    "儿童动画",
+    "动物城安全小课堂",
+    "育儿启蒙"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 42.57,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T15:02:36.114496+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "ep11_fire_escape",
+  "lesson_topic": "消防逃生小卫士",
+  "title": "遇到着火冒浓烟怎么办？记住弯腰捂鼻找安全出口，关键时刻能救命！",
+  "caption": "每个孩子都必须学会的消防安全课！遇到火情不贪恋玩具、不坐电梯、湿毛巾捂口鼻弯腰找绿色安全出口，拨打119！家长请务必收藏给娃看！AI辅助制作",
+  "hashtags": [
+    "消防安全",
+    "儿童安全教育",
+    "火灾逃生",
+    "119",
+    "儿童动画",
+    "动物城安全小课堂"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 50.88,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T15:04:51.701450+00:00"
+}

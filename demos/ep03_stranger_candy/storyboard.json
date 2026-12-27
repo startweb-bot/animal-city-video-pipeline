@@ -1,0 +1,124 @@
+{
+  "slug": "ep03_stranger_candy",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第03集",
+  "lesson_topic": "陌生人给糖果能要吗",
+  "title": "公园里陌生人递来大棒棒糖，小狐狸差点跟走了？儿童防拐口诀！",
+  "douyin_caption": "带娃去公园必看！陌生人用大棒棒糖和小玩具诱惑怎么办？小兔米粒教你3句黄金防拐口诀，建议家长点赞收藏给娃看！AI辅助制作",
+  "hashtags": [
+    "儿童防拐",
+    "安全教育",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂",
+    "防走失"
+  ],
+  "cover_title": "陌生人给棒棒糖\n到底能不能要？",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 儿童防拐安全课",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "陌生人给的零食玩具，坚决摇手说不要",
+    "不跟陌生人走，哪怕说认识爸爸妈妈",
+    "走散就原地等，找穿制服的叔叔阿姨帮忙"
+  ],
+  "cta_text": "点赞收藏 · 转发给家里带娃的长辈一起看！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_stranger",
+      "chapter_tag": "第1幕 · 公园神秘糖果",
+      "scene_action": "park_stranger",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "哇，长椅上那位戴墨镜的叔叔要送我超大彩虹棒棒糖耶！",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "阿橘快退后！不认识的陌生人给零食，绝对不能拿，更不能跟他走！",
+          "emotion": "worried"
+        }
+      ],
+      "image_prompt": "Sunny Animal City park bench where a mysterious grey wolf wearing a dark hat and sunglasses offers a giant swirling lollipop while Mili steps in with a red STOP sign to protect Aju.",
+      "motion_prompt": "The mysterious wolf waves a giant lollipop near the park bench while Mili swiftly holds up her safety sign guiding Aju safely back.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#FF595E",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《陌生人给糖能要吗》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 动物城防拐安全课"
+      }
+    },
+    {
+      "id": "scene_02_explain",
+      "chapter_tag": "第2幕 · 勇敢大声拒绝",
+      "scene_action": "park_stranger",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "如果陌生人说带你找妈妈或看小猫，一定要大声喊：我不认识你！",
+          "emotion": "worried"
+        },
+        {
+          "speaker": "aju",
+          "text": "我明白啦！赶紧跑到人多的地方，找穿制服的警察或保安叔叔帮忙！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Mili gently explaining safety rules to attentive Aju on the sunny park path away from the bench.",
+      "motion_prompt": "Mili gestures clearly teaching Aju how to say no loudly, and Aju nods bravely with determined eyes.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#FF7A33",
+      "duration_hint": 0.0,
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 防拐小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "阿橘学会保护自己啦，奖励你一颗防拐小卫士星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "小朋友记住啦：陌生零食坚决不要，不跟陌生人走，遇险大声呼救！明天中午不见不散！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City celebration plaza with golden stars as Mili awards Aju a golden safety badge.",
+      "motion_prompt": "Mili pins a glowing golden star onto Aju's hoodie as colorful stars sparkle in the blue sky.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#2EA3F2",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 儿童防拐安全口诀 ⭐",
+        "tips": [
+          "陌生人给的零食玩具，坚决摇手说不要",
+          "不跟陌生人走，哪怕说认识爸爸妈妈",
+          "走散找穿制服的警察或保安叔叔帮忙"
+        ]
+      }
+    }
+  ]
+}

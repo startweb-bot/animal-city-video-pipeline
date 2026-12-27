@@ -1,0 +1,26 @@
+{
+  "slug": "ep06_eat_veggies",
+  "lesson_topic": "蔬菜超人打败挑食",
+  "title": "小狐狸只吃炸鸡不吃蔬菜？原来胡萝卜和西兰花藏着超能力！",
+  "caption": "家里有挑食不爱吃青菜的宝宝？快看动物城餐厅里，胡萝卜和西兰花如何帮小狐狸阿橘变强壮！建议饭前放给娃看～AI辅助制作",
+  "hashtags": [
+    "宝宝挑食",
+    "爱吃蔬菜",
+    "儿童好习惯",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 39.33,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T15:02:12.075947+00:00"
+}

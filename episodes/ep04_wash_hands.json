@@ -1,0 +1,115 @@
+{
+  "slug": "ep04_wash_hands",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第04集",
+  "lesson_topic": "七步洗手法",
+  "title": "摸完滑梯直接抓零食吃？手心藏着多少隐形小细菌！《七步洗手法》",
+  "douyin_caption": "饭前便后敷衍冲一下水可不行！跟小兔米粒和小狐狸阿橘一起唱「内外夹弓大立腕」，20秒轻松冲走手心小细菌！AI辅助制作",
+  "hashtags": [
+    "七步洗手法",
+    "儿童卫生习惯",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "cover_title": "手心藏着小细菌？\n七步洗手法来帮忙",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 饭前便后爱洗手",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "用流动清水加洗手液，搓出丰富小泡泡",
+    "记住口诀：内、外、夹、弓、大、立、腕",
+    "认真搓满20秒，饭前便后玩耍后必洗手"
+  ],
+  "cta_text": "点赞收藏 · 晚上带宝贝一起练一遍洗手操！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_germs",
+      "chapter_tag": "第1幕 · 手心隐形细菌",
+      "scene_action": "wash_hands",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "accent_color": "#2EC4B6",
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "玩完滑梯好饿呀，我手看着挺干净，直接吃饼干吧！",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "等等阿橘！放大镜下一看，小爪子上藏着好多调皮细菌，吃进肚子会闹疼哦！",
+          "emotion": "worried"
+        }
+      ],
+      "image_prompt": "Bright pastel bathroom sink where tiny funny green cartoon germs appear in a magnifying bubble while Mili stops Aju from eating before washing hands.",
+      "motion_prompt": "Sparkling water flows from the shiny faucet as silly green germs wiggle until Mili hands Aju bubbly soap.",
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《七步洗手法》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 冲走手心小细菌"
+      }
+    },
+    {
+      "id": "scene_02_bubbles",
+      "chapter_tag": "第2幕 · 内外夹弓大立腕",
+      "scene_action": "wash_hands",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "accent_color": "#2EA3F2",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "抹上香皂搓泡泡：掌心搓、手背搓，指缝交叉大拇指和手腕都要搓满二十秒！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "哈哈，好多彩虹泡泡！冲完清水，小手变得又香又干净啦！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Mili and Aju happily rubbing frothy iridescent soap bubbles on their paws under clean flowing water.",
+      "motion_prompt": "Sparkling bubbles rise playfully around Mili and Aju as they wash their paws thoroughly under flowing water.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 洗手小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "accent_color": "#FF7A33",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "阿橘洗得真标准，奖励你一颗爱干净小星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "饭前便后认真洗手二十秒，细菌怪兽全拜拜！下集我们一起挑战垃圾分类！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunlit Animal City plaza with sparkling stars as Mili celebrates with clean-pawed Aju.",
+      "motion_prompt": "Aju shows off sparkling clean paws happily while golden stars twinkle overhead.",
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 七步洗手小口诀 ⭐",
+        "tips": [
+          "流动清水加洗手液，搓出丰富小泡泡",
+          "内、外、夹、弓、大、立、腕一步不落",
+          "认真搓满20秒，饭前便后玩耍后必洗手"
+        ]
+      }
+    }
+  ]
+}

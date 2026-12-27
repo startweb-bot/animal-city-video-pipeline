@@ -1,0 +1,26 @@
+{
+  "slug": "ep05_trash_sorting",
+  "lesson_topic": "垃圾分类大挑战",
+  "title": "废电池和苹果核该扔进哪个桶？动物城四色垃圾分类一秒记住！",
+  "caption": "环保好习惯从小培养！蓝可回收、绿厨余、红有害、灰其他，让小兔米粒和小狐狸阿橘用趣味游戏教宝贝垃圾分类！AI辅助制作",
+  "hashtags": [
+    "垃圾分类",
+    "环保启蒙",
+    "儿童科普",
+    "儿童动画",
+    "动物城安全小课堂",
+    "好习惯"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 41.63,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T14:59:35.567631+00:00"
+}

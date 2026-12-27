@@ -1,0 +1,115 @@
+{
+  "slug": "ep10_share_toys",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第10集",
+  "lesson_topic": "好朋友学会分享",
+  "title": "在游乐园抢玩具吵架了怎么办？学会分享和轮流玩，快乐翻倍！",
+  "douyin_caption": "孩子在游乐园爱抢玩具或不知道怎么交朋友？让小兔米粒和小狐狸阿橘用暖心故事，教会宝贝「轮流玩+交换分享」的高情商魔法！AI辅助制作",
+  "hashtags": [
+    "儿童情商培养",
+    "学会分享",
+    "社交启蒙",
+    "儿童动画",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "cover_title": "抢玩具吵架啦？\n分享让快乐翻倍！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 高情商社交小课堂",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "想玩别人的玩具，先礼貌问：可以借我玩吗",
+    "好东西轮流玩、交换玩，大家一起更开心",
+    "不抢不推不发脾气，用笑脸交到好朋友"
+  ],
+  "cta_text": "点赞收藏 · 陪宝贝养成高情商社交好习惯！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_park",
+      "chapter_tag": "第1幕 · 游乐园小烦恼",
+      "scene_action": "playground_share",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "accent_color": "#FF6B9D",
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "米粒，这个彩虹滑梯和积木我都想一个人玩，不想分给别人！",
+          "emotion": "worried"
+        },
+        {
+          "speaker": "mili",
+          "text": "可是阿橘，一个人玩虽然独占了玩具，却少了小伙伴一起笑的快乐呀！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Bright Animal City playground with colorful rainbow slide and floating pink heart bubbles as Mili talks gently to Aju.",
+      "motion_prompt": "Warm pink and orange heart bubbles drift across the sunny playground as Mili smiles kindly talking with Aju.",
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《学会分享真快乐》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 高情商社交小课堂"
+      }
+    },
+    {
+      "id": "scene_02_share",
+      "chapter_tag": "第2幕 · 轮流玩快乐翻倍",
+      "scene_action": "playground_share",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "accent_color": "#FF9F43",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "想玩别人的玩具先礼貌询问，我们一人玩五分钟、或者交换积木一起搭大城堡！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "哇，跟你一起搭的彩虹城堡比我一个人搭的高好多，分享真的让快乐翻倍啦！",
+          "emotion": "excited"
+        }
+      ],
+      "image_prompt": "Mili and Aju laughing joyfully together by the rainbow playground slide surrounded by floating hearts.",
+      "motion_prompt": "Mili and Aju bounce happily surrounded by floating pink hearts on the sunny Animal City playground.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 分享小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "accent_color": "#FF6B9D",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "大方又礼貌的阿橘最受欢迎啦，奖励一颗友善小星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "礼貌询问、轮流分享，好朋友越来越多！今晚压轴第11集：消防逃生必学技能！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City plaza with golden stars shimmering as Mili congratulates smiling Aju.",
+      "motion_prompt": "Golden stars sparkle across the bright plaza as Mili and Aju celebrate friendship.",
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 学会分享小口诀 ⭐",
+        "tips": [
+          "想玩别人玩具，先礼貌问可以一起玩吗",
+          "轮流玩、交换玩，合搭城堡快乐翻倍",
+          "不抢不推好脾气，微笑交到好朋友"
+        ]
+      }
+    }
+  ]
+}

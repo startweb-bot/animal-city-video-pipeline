@@ -1,0 +1,24 @@
+=== 动物城儿童动画 · 3D 皮克斯分镜提示词表：《早睡才能长高高》 ===
+说明：如需在即梦/可灵网页端手动生成电影级 3D 片段，可直接复制下方每幕的【生图提示词】与【动态运镜提示词】；
+      生成 MP4 后放入 assets/ep08_sleep_early/clips/<scene_id>.mp4，再运行 run_pipeline.py 即可自动多角色配音+字幕封装！
+
+【第 1 幕】scene_01_night (第1幕 · 熬夜小狐狸)
+  出场角色: aju, mili
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack; Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Dreamy indigo starry night Animal City bedroom with glowing golden crescent moon outside arched window, cozy bed, twinkling stars, and smiling Mili chatting gently with sleepy Aju.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Golden stars twinkle gently outside the arched bedroom window as soft Zzz clouds drift above the cozy bed.
+
+【第 2 幕】scene_02_dream (第2幕 · 长高小魔法)
+  出场角色: mili, aju
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack. Aju smiling sleepily under warm starlight as Mili waves a gentle goodnight beneath the glowing crescent moon.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Gentle starlight shimmers peacefully while Mili and Aju wave goodnight under the dreamy starry sky.
+
+【第 3 幕】scene_03_tips (第3幕 · 晚安小口诀)
+  出场角色: mili, narrator
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Warm golden morning Animal City plaza celebrating healthy well-rested Aju and Mili.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Sparkling golden stars shine brightly around cheerful well-rested Mili and Aju.

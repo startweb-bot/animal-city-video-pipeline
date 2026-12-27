@@ -1,0 +1,26 @@
+{
+  "slug": "ep08_sleep_early",
+  "lesson_topic": "早睡才能长高高",
+  "title": "晚上十点还在玩玩具不想睡？月光精灵偷偷帮早睡的宝宝长高高！",
+  "caption": "哄睡困难户救星来啦！告诉宝贝为什么晚上9点要乖乖睡觉——睡着后生长魔法才会悄悄启动哦！睡前放给娃看超管用！AI辅助制作",
+  "hashtags": [
+    "宝宝哄睡",
+    "早睡早起",
+    "儿童好习惯",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 39.71,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T15:02:21.228289+00:00"
+}

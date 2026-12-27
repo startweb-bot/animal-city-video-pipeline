@@ -1,0 +1,130 @@
+{
+  "slug": "ep11_fire_escape",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第11集",
+  "lesson_topic": "消防逃生小卫士",
+  "title": "遇到着火冒浓烟怎么办？记住弯腰捂鼻找安全出口，关键时刻能救命！",
+  "douyin_caption": "每个孩子都必须学会的消防安全课！遇到火情不贪恋玩具、不坐电梯、湿毛巾捂口鼻弯腰找绿色安全出口，拨打119！家长请务必收藏给娃看！AI辅助制作",
+  "hashtags": [
+    "消防安全",
+    "儿童安全教育",
+    "火灾逃生",
+    "119",
+    "儿童动画",
+    "动物城安全小课堂"
+  ],
+  "cover_title": "遇到浓烟怎么办？\n弯腰捂鼻找出口！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 119消防逃生必修课",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "用湿毛巾捂住口鼻，弯腰低姿躲开浓烟",
+    "听从指挥走安全楼梯，千万不要坐电梯",
+    "迅速撤到安全空地，请大人拨打119报警"
+  ],
+  "cta_text": "点赞收藏 · 转发让更多小朋友学会消防逃生！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_drill",
+      "chapter_tag": "第1幕 · 消防演习警报",
+      "scene_action": "fire_escape",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "哇，消防演习警报响了！上面冒出浓烟了，我要回去拿我的宝贝玩具吗？",
+          "emotion": "worried"
+        },
+        {
+          "speaker": "mili",
+          "text": "绝对不要回头拿玩具！快用湿毛巾捂住口鼻，弯下腰跟着绿色安全出口往外走！",
+          "emotion": "worried"
+        }
+      ],
+      "image_prompt": "Animal City fire safety drill plaza with bright red 119 fire truck, glowing green emergency exit sign, drifting smoke near ceiling, and Mili and Aju crouching low holding white wet towels over their noses.",
+      "motion_prompt": "The red 119 fire truck siren flashes while smoke drifts high overhead and Mili leads Aju crouching low with wet towels toward the glowing green exit sign.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#FF3B30",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《消防逃生小卫士》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 119应急必修课"
+      }
+    },
+    {
+      "id": "scene_02_119",
+      "chapter_tag": "第2幕 · 不坐电梯打119",
+      "scene_action": "fire_escape",
+      "characters": [
+        "mili",
+        "dongdong",
+        "aju"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "浓烟都飘在上方，弯腰呼吸更安全，而且着火时千万不能坐电梯，要走安全楼梯！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "dongdong",
+          "text": "撤到空旷安全的地方后，马上请大人拨打火警电话 119，说清地址哦！",
+          "emotion": "gentle"
+        },
+        {
+          "speaker": "aju",
+          "text": "太清楚啦！安全第一不贪恋玩具，我都牢牢记住啦！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Mili and Aju arriving safely near the friendly red 119 fire truck under the glowing green exit sign.",
+      "motion_prompt": "Mili and Aju walk steadily crouching low past the glowing green exit sign toward safety near the 119 fire truck.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#18B85C",
+      "duration_hint": 0.0,
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 消防安全口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "演习满分通过，奖励阿橘一颗消防小卫士大红星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "湿巾捂鼻弯腰走，不坐电梯打119！关注动物城安全小课堂，评论区告诉我下季还想看什么主题！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City plaza celebration with golden stars around proud fire-safety heroes Mili and Aju.",
+      "motion_prompt": "Golden stars shimmer across the sunny plaza as Mili pins a hero badge onto beaming Aju.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#FF3B30",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 消防逃生安全口诀 ⭐",
+        "tips": [
+          "湿毛巾捂口鼻，弯腰低姿躲开浓烟",
+          "走安全楼梯逃生，绝不贪恋玩具和坐电梯",
+          "撤到安全空地后，请大人拨打119报警"
+        ]
+      }
+    }
+  ]
+}

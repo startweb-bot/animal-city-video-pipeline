@@ -1,0 +1,124 @@
+{
+  "slug": "ep08_sleep_early",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第08集",
+  "lesson_topic": "早睡才能长高高",
+  "title": "晚上十点还在玩玩具不想睡？月光精灵偷偷帮早睡的宝宝长高高！",
+  "douyin_caption": "哄睡困难户救星来啦！告诉宝贝为什么晚上9点要乖乖睡觉——睡着后生长魔法才会悄悄启动哦！睡前放给娃看超管用！AI辅助制作",
+  "hashtags": [
+    "宝宝哄睡",
+    "早睡早起",
+    "儿童好习惯",
+    "育儿启蒙",
+    "儿童动画",
+    "动物城安全小课堂"
+  ],
+  "cover_title": "熬夜不肯睡觉？\n早睡才能长高高！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 星空晚安好习惯",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "晚上九点准备睡觉，关灯远离电子屏幕",
+    "深度睡眠时，身体会偷偷分泌长高能量",
+    "睡前听个温柔故事，明天元气满满去上学"
+  ],
+  "cta_text": "点赞收藏 · 今晚九点准时陪宝贝说晚安！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_night",
+      "chapter_tag": "第1幕 · 熬夜小狐狸",
+      "scene_action": "starry_bedroom",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "月亮公公都出来了，我还想再玩一会儿积木，不想这么早睡嘛！",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "阿橘你知道吗？只有晚上乖乖早睡，身体里的长高小精灵才会出来工作哦！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Dreamy indigo starry night Animal City bedroom with glowing golden crescent moon outside arched window, cozy bed, twinkling stars, and smiling Mili chatting gently with sleepy Aju.",
+      "motion_prompt": "Golden stars twinkle gently outside the arched bedroom window as soft Zzz clouds drift above the cozy bed.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#8A63E6",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《早睡才能长高高》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 星空晚安好习惯"
+      }
+    },
+    {
+      "id": "scene_02_dream",
+      "chapter_tag": "第2幕 · 长高小魔法",
+      "scene_action": "starry_bedroom",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "熬夜玩手机不仅伤眼睛，明天还会没精神；九点关灯睡觉，就能长得像大熊叔叔一样高！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "哈欠！那我马上钻进暖暖的小被窝，祝动物城和小朋友们晚安！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Aju smiling sleepily under warm starlight as Mili waves a gentle goodnight beneath the glowing crescent moon.",
+      "motion_prompt": "Gentle starlight shimmers peacefully while Mili and Aju wave goodnight under the dreamy starry sky.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#58C4FF",
+      "duration_hint": 0.0,
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 晚安小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "早睡早起的阿橘真乖，奖励你一颗梦境小星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "九点关灯不熬夜，长高聪明精神好！点赞收藏，下集坐电梯安全口诀马上到！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Warm golden morning Animal City plaza celebrating healthy well-rested Aju and Mili.",
+      "motion_prompt": "Sparkling golden stars shine brightly around cheerful well-rested Mili and Aju.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#8A63E6",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 早睡长高小口诀 ⭐",
+        "tips": [
+          "晚上九点准备睡觉，关灯远离电子屏幕",
+          "深度睡眠时，身体偷偷启动长高魔法",
+          "早睡早起精神好，元气满满去上学"
+        ]
+      }
+    }
+  ]
+}

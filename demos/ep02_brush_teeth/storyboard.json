@@ -1,0 +1,124 @@
+{
+  "slug": "ep02_brush_teeth",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第02集",
+  "lesson_topic": "刷牙大作战",
+  "title": "小狐狸吃完糖不刷牙，牙齿里竟藏着糖果小怪兽？《刷牙大作战》",
+  "douyin_caption": "孩子晚上总不肯刷牙？让小兔米粒和小狐狸阿橘用趣味动物城动画，教会宝贝「画圈刷牙法」，打败糖果小怪兽！AI辅助制作",
+  "hashtags": [
+    "儿童好习惯",
+    "宝宝刷牙",
+    "儿童动画",
+    "育儿启蒙",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "cover_title": "不刷牙会怎样？\n打败糖果小怪兽！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 爱护牙齿好习惯",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "早晚各刷一次，每次认真刷满两分钟",
+    "上下刷、画圈圈，里面外面都刷干净",
+    "睡前刷完牙，不再吃糖果和喝甜奶"
+  ],
+  "cta_text": "点赞收藏 · 陪宝贝每天养成护牙好习惯！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_candy",
+      "chapter_tag": "第1幕 · 糖果小怪兽",
+      "scene_action": "bathroom_germs",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "彩虹糖真甜呀！太困了，今晚就偷懒不刷牙啦！",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "快看镜子里的糖果小怪兽，不刷牙它们就会啃坏白牙齿！",
+          "emotion": "worried"
+        }
+      ],
+      "image_prompt": "Cozy pastel Animal City bathroom mirror showing comical purple cartoon sugar-bacteria gremlins bouncing in a soap bubble while Mili warns startled Aju.",
+      "motion_prompt": "Playful cartoon sugar-monsters bounce inside a glowing bubble in the bathroom mirror as Mili waves a sparkling toothbrush warning Aju.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#FF7A33",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《刷牙大作战》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 打败糖果小怪兽"
+      }
+    },
+    {
+      "id": "scene_02_brushing",
+      "chapter_tag": "第2幕 · 泡泡刷牙操",
+      "scene_action": "bathroom_brush",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "挤上豌豆大牙膏，上牙往下刷，下牙往上刷，咬合面画圈圈！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "刷刷刷！香喷喷的薄荷泡泡把小怪兽全都冲跑啦！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City bathroom sink with flowing sparkling water and iridescent soap bubbles as Mili and Aju happily brush their teeth side by side.",
+      "motion_prompt": "Mili and Aju brush their teeth rhythmically up and down surrounded by floating sparkling mint soap bubbles.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#2EC4B6",
+      "duration_hint": 0.0,
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_reward",
+      "chapter_tag": "第3幕 · 护牙小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "阿橘的牙齿亮晶晶，奖励你一颗护牙小星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "宝贝们记住啦：早晚刷牙两分钟，睡前不再吃糖果！点个关注，下集防拐安全马上开讲！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunlit Animal City plaza with golden star confetti as Mili pins a shiny star onto beaming Aju.",
+      "motion_prompt": "Aju grins brightly showing clean sparkling teeth while golden stars float across the sunny plaza.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#2EA3F2",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 护牙刷牙小口诀 ⭐",
+        "tips": [
+          "早晚各刷一次，每次认真刷满两分钟",
+          "上下刷、画圈圈，里面外面都刷干净",
+          "睡前刷完牙，不再吃糖果和喝甜奶"
+        ]
+      }
+    }
+  ]
+}

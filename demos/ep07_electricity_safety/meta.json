@@ -1,0 +1,26 @@
+{
+  "slug": "ep07_electricity_safety",
+  "lesson_topic": "湿手别碰插座",
+  "title": "刚洗完湿漉漉的小手去拔插头？居家用电安全红线必看！",
+  "caption": "居家安全头等大事！千万别让娃用湿手碰插座，也别把金属玩具塞进插孔！小兔米粒50秒讲透儿童用电安全，家长必收藏！AI辅助制作",
+  "hashtags": [
+    "儿童安全教育",
+    "用电安全",
+    "居家安全",
+    "儿童动画",
+    "动物城安全小课堂",
+    "育儿知识"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 39.31,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T15:02:09.867568+00:00"
+}

@@ -1,0 +1,124 @@
+{
+  "slug": "ep09_elevator_safety",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第09集",
+  "lesson_topic": "安全乘梯不蹦跳",
+  "title": "在电梯里蹦蹦跳跳、用手挡电梯门有多危险？儿童安全乘梯必看！",
+  "douyin_caption": "带娃坐电梯千万叮嘱这3件事：不蹦跳、不手扶门缝、不乱按楼层按钮！小兔米粒用动物城动画让孩子一眼记住！AI辅助制作",
+  "hashtags": [
+    "电梯安全",
+    "儿童安全教育",
+    "公共安全",
+    "儿童动画",
+    "动物城安全小课堂",
+    "育儿启蒙"
+  ],
+  "cover_title": "电梯里能蹦跳吗？\n安全乘梯三不要！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 公共安全小卫士",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "等电梯站黄线外，先下后上不拥挤",
+    "进电梯扶稳扶手，绝不蹦跳和乱按按钮",
+    "门快关时别伸手挡，安全等待下一趟"
+  ],
+  "cta_text": "点赞收藏 · 出门坐电梯前跟宝贝复习一遍！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_elevator",
+      "chapter_tag": "第1幕 · 电梯不能蹦跳",
+      "scene_action": "elevator_hall",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "哈哈，电梯升得好快呀，我在里面蹦一蹦、再去摸摸正在关的门缝！",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "危险阿橘！在电梯里乱蹦会让电梯骤停，手靠近门缝更是很容易被夹伤！",
+          "emotion": "worried"
+        }
+      ],
+      "image_prompt": "Bright sleek Animal City elevator lobby with glowing LED floor counter and shiny silver sliding doors as Mili holds up her STOP sign warning bouncing Aju.",
+      "motion_prompt": "The LED floor numbers count upward smoothly above the metallic elevator doors as Mili steps forward holding her safety sign to calm Aju.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#FF595E",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《安全乘梯不蹦跳》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 公共安全小课堂"
+      }
+    },
+    {
+      "id": "scene_02_rules",
+      "chapter_tag": "第2幕 · 文明安全乘梯",
+      "scene_action": "elevator_hall",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "乘电梯要牵好大人手、站稳扶好，门快关时千万别用手脚去挡，安静等下一趟！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "记牢啦！我当文明小乘客，绝不乱按按钮，万一被困就按红色警铃等救援！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Mili and Aju standing politely and calmly in front of the Animal City elevator doors with bright smiles.",
+      "motion_prompt": "Mili and Aju smile calmly as the elevator floor indicator reaches the top floor smoothly.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#2EA3F2",
+      "duration_hint": 0.0,
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 乘梯安全口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "文明乘梯的阿橘真棒，奖励一颗安全小乘客星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "电梯里不蹦跳、不挡门、不乱按！点个关注，明天解锁最后两集情商与消防大课！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City plaza celebration with sparkling stars around Mili and Aju.",
+      "motion_prompt": "Golden stars dance joyfully around Mili and proud Aju.",
+      "image_file": "",
+      "clip_file": "",
+      "accent_color": "#2EA3F2",
+      "duration_hint": 0.0,
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 安全乘梯小口诀 ⭐",
+        "tips": [
+          "先下后上不拥挤，牵紧大人站稳扶好",
+          "电梯里绝不蹦跳，也不乱按楼层按钮",
+          "门快关时别伸手挡，安全等待下一趟"
+        ]
+      }
+    }
+  ]
+}

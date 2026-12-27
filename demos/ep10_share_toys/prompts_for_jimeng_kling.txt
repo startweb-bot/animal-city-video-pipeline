@@ -1,0 +1,24 @@
+=== 动物城儿童动画 · 3D 皮克斯分镜提示词表：《好朋友学会分享》 ===
+说明：如需在即梦/可灵网页端手动生成电影级 3D 片段，可直接复制下方每幕的【生图提示词】与【动态运镜提示词】；
+      生成 MP4 后放入 assets/ep10_share_toys/clips/<scene_id>.mp4，再运行 run_pipeline.py 即可自动多角色配音+字幕封装！
+
+【第 1 幕】scene_01_park (第1幕 · 游乐园小烦恼)
+  出场角色: aju, mili
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack; Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Bright Animal City playground with colorful rainbow slide and floating pink heart bubbles as Mili talks gently to Aju.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Warm pink and orange heart bubbles drift across the sunny playground as Mili smiles kindly talking with Aju.
+
+【第 2 幕】scene_02_share (第2幕 · 轮流玩快乐翻倍)
+  出场角色: mili, aju
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack. Mili and Aju laughing joyfully together by the rainbow playground slide surrounded by floating hearts.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Mili and Aju bounce happily surrounded by floating pink hearts on the sunny Animal City playground.
+
+【第 3 幕】scene_03_tips (第3幕 · 分享小口诀)
+  出场角色: mili, narrator
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Sunny Animal City plaza with golden stars shimmering as Mili congratulates smiling Aju.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Golden stars sparkle across the bright plaza as Mili and Aju celebrate friendship.

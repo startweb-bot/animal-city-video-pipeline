@@ -1,0 +1,24 @@
+=== 动物城儿童动画 · 3D 皮克斯分镜提示词表：《陌生人给糖果能要吗》 ===
+说明：如需在即梦/可灵网页端手动生成电影级 3D 片段，可直接复制下方每幕的【生图提示词】与【动态运镜提示词】；
+      生成 MP4 后放入 assets/ep03_stranger_candy/clips/<scene_id>.mp4，再运行 run_pipeline.py 即可自动多角色配音+字幕封装！
+
+【第 1 幕】scene_01_stranger (第1幕 · 公园神秘糖果)
+  出场角色: aju, mili
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack; Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Sunny Animal City park bench where a mysterious grey wolf wearing a dark hat and sunglasses offers a giant swirling lollipop while Mili steps in with a red STOP sign to protect Aju.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    The mysterious wolf waves a giant lollipop near the park bench while Mili swiftly holds up her safety sign guiding Aju safely back.
+
+【第 2 幕】scene_02_explain (第2幕 · 勇敢大声拒绝)
+  出场角色: mili, aju
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack. Mili gently explaining safety rules to attentive Aju on the sunny park path away from the bench.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Mili gestures clearly teaching Aju how to say no loudly, and Aju nods bravely with determined eyes.
+
+【第 3 幕】scene_03_tips (第3幕 · 防拐小口诀)
+  出场角色: mili, narrator
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Sunny Animal City celebration plaza with golden stars as Mili awards Aju a golden safety badge.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Mili pins a glowing golden star onto Aju's hoodie as colorful stars sparkle in the blue sky.

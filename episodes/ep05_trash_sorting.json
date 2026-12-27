@@ -1,0 +1,115 @@
+{
+  "slug": "ep05_trash_sorting",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第05集",
+  "lesson_topic": "垃圾分类大挑战",
+  "title": "废电池和苹果核该扔进哪个桶？动物城四色垃圾分类一秒记住！",
+  "douyin_caption": "环保好习惯从小培养！蓝可回收、绿厨余、红有害、灰其他，让小兔米粒和小狐狸阿橘用趣味游戏教宝贝垃圾分类！AI辅助制作",
+  "hashtags": [
+    "垃圾分类",
+    "环保启蒙",
+    "儿童科普",
+    "儿童动画",
+    "动物城安全小课堂",
+    "好习惯"
+  ],
+  "cover_title": "四个颜色垃圾桶\n宝宝一秒分清楚！",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 动物城环保小卫士",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "蓝色可回收：塑料瓶、纸箱变废为宝",
+    "绿色厨余桶：果皮菜叶剩饭归这里",
+    "红色有害桶：废电池过期药千万别乱扔"
+  ],
+  "cta_text": "点赞收藏 · 下次扔垃圾让宝贝来当小指挥！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_bins",
+      "chapter_tag": "第1幕 · 四色垃圾桶",
+      "scene_action": "trash_sorting",
+      "characters": [
+        "aju",
+        "mili"
+      ],
+      "accent_color": "#2EC46A",
+      "dialogues": [
+        {
+          "speaker": "aju",
+          "text": "喝完的果汁瓶、苹果核还有旧电池，全部塞进同一个桶里行不行呀？",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "mili",
+          "text": "不行哦阿橘！每种垃圾都有自己的颜色小房子，分对了动物城才更干净！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunny Animal City eco-plaza with four colorful sorting bins (blue recyclable, green kitchen waste, red hazardous, grey other) as Mili teaches curious Aju.",
+      "motion_prompt": "The four colorful trash bin lids bounce playfully open in rhythm as Mili points to each bin teaching Aju.",
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《垃圾分类大挑战》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 帮垃圾找新家"
+      }
+    },
+    {
+      "id": "scene_02_sort",
+      "chapter_tag": "第2幕 · 帮垃圾找新家",
+      "scene_action": "trash_sorting",
+      "characters": [
+        "mili",
+        "aju"
+      ],
+      "accent_color": "#2EA3F2",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "塑料瓶进蓝色可回收桶，苹果核进绿色厨余桶，废电池有毒一定要放红色有害桶！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "aju",
+          "text": "哇，原来塑料瓶回收后还能变成新玩具和新衣服，我全都记住啦！",
+          "emotion": "excited"
+        }
+      ],
+      "image_prompt": "Mili and Aju joyfully sorting a plastic bottle, apple core, and battery into their matching blue, green, and red bins.",
+      "motion_prompt": "Aju hops happily as each bin sparkles bright green, blue, and red on successful sorting.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_tips",
+      "chapter_tag": "第3幕 · 分类小口诀",
+      "scene_action": "star_reward",
+      "characters": [
+        "mili",
+        "narrator"
+      ],
+      "accent_color": "#2EC46A",
+      "dialogues": [
+        {
+          "speaker": "mili",
+          "text": "阿橘成了环保小达人，奖励你一颗地球卫士小星星！",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "narrator",
+          "text": "蓝收绿厨红有害，灰桶装其他！点赞收藏，明天带宝贝解锁蔬菜超人！",
+          "emotion": "happy"
+        }
+      ],
+      "image_prompt": "Sunlit Animal City plaza with sparkling stars as Mili rewards eco-hero Aju.",
+      "motion_prompt": "Golden stars shimmer around smiling Mili and proud Aju in the sunlit eco plaza.",
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 垃圾分类小口诀 ⭐",
+        "tips": [
+          "蓝色可回收：塑料瓶、纸箱变废为宝",
+          "绿色厨余桶：果皮菜叶剩饭归这里",
+          "红色有害桶：废电池过期药别乱扔"
+        ]
+      }
+    }
+  ]
+}
