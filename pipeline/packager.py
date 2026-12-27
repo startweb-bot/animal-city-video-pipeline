@@ -76,7 +76,7 @@ def mux_final_video(
         {
             "AIGC": {
                 "Label": "1" if episode.aigc_declared else "0",
-                "ContentProducer": "liaozhai-video-pipeline",
+                "ContentProducer": "animal-city-video-pipeline",
                 "ProduceID": f"{episode.slug}-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}",
             }
         },

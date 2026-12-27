@@ -1,1 +1,1 @@
-"""Liaozhai (聊斋志异) Neo-Chinese dark supernatural ink-wash 9:16 Douyin video pipeline."""
+"""Animal City Kids Animation (类疯狂动物城风格儿童动画) 9:16 Douyin video pipeline."""
