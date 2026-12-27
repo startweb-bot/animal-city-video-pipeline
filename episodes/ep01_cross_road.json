@@ -1,0 +1,90 @@
+{
+  "slug": "ep01_cross_road",
+  "series_tag": "动物城安全小课堂",
+  "episode_num": "第01集",
+  "lesson_topic": "红绿灯大冒险",
+  "title": "小狐狸为了买冰淇淋差点闯红灯？动物城交通安全口诀一听就会！",
+  "douyin_caption": "宝贝过马路总爱往前冲怎么办？快让小兔安全官米粒和小狐狸阿橘，用 50 秒动画教会孩子「一停二看三通过」！建议家长点赞收藏陪娃看～AI辅助制作",
+  "hashtags": ["儿童安全教育", "儿童动画", "交通安全", "育儿启蒙", "动物城安全小课堂", "早教动画"],
+  "cover_title": "小狐狸闯红灯？\n安全口诀一听就会",
+  "cover_subtitle": "🐰 米粒 × 🦊 阿橘 · 过马路安全小课堂",
+  "cover_badge": "动物城安全小课堂",
+  "safety_tips": [
+    "红灯停，绿灯行，黄灯亮了等一等",
+    "先向左看，再向右看，确认没车再出发",
+    "牵紧大人手，走斑马线，绝不追跑打闹"
+  ],
+  "cta_text": "点赞收藏 · 陪宝贝每天学一个安全好习惯！",
+  "aigc_declared": true,
+  "scenes": [
+    {
+      "id": "scene_01_temptation",
+      "chapter_tag": "第1幕 · 冰淇淋诱惑",
+      "scene_action": "crosswalk_temptation",
+      "characters": ["aju", "mili"],
+      "accent_color": "#FF6B4A",
+      "dialogues": [
+        {"speaker": "aju", "text": "哇！马路对面有草莓冰淇淋车，我冲过去买！", "emotion": "excited"},
+        {"speaker": "mili", "text": "阿橘快停下！你看前面，红灯还亮着呢！", "emotion": "worried"}
+      ],
+      "image_prompt": "Vibrant sunny Animal City boulevard crosswalk. Aju eagerly leans forward on the sidewalk pointing across the white zebra stripes toward a pastel pink ice-cream truck parked across the street, while Mili reaches out with a worried expression beside a brightly glowing RED pedestrian traffic light.",
+      "motion_prompt": "The orange fox boy bounces excitedly pointing toward the pastel ice-cream truck while the white bunny officer steps forward reaching out urgently as the red traffic light blinks warmly in bright sunlight.",
+      "overlay": {
+        "kind": "opening_title",
+        "big_title": "《红绿灯大冒险》",
+        "subtitle": "🐰 米粒 × 🦊 阿橘 · 动物城安全小课堂"
+      }
+    },
+    {
+      "id": "scene_02_bus_warning",
+      "chapter_tag": "第2幕 · 大熊巴士刹车",
+      "scene_action": "bus_stop_warning",
+      "characters": ["mili", "dongdong", "aju"],
+      "accent_color": "#FF595E",
+      "dialogues": [
+        {"speaker": "mili", "text": "红灯亮起时，汽车正在快速通过，冲出去太危险啦！", "emotion": "worried"},
+        {"speaker": "dongdong", "text": "嘀嘀！幸好米粒拉住了你，大巴士刹车需要距离哦！", "emotion": "gentle"},
+        {"speaker": "aju", "text": "哇，大熊巴士好高大，吓得我尾巴都竖起来啦！", "emotion": "worried"}
+      ],
+      "image_prompt": "Dramatic cute Pixar crosswalk angle: Mili holds up a bright red circular STOP paddle protecting startled Aju on the sidewalk as giant friendly brown bear driver Dongdong smiles gently from the cab of a cheerful yellow double-decker Animal City bus gliding safely past.",
+      "motion_prompt": "The cheerful yellow double-decker bus glides smoothly across the crosswalk while bear driver Dongdong waves gently from the window; Mili holds her stop sign steady and Aju's bushy fox tail puffs up in surprise.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_03_green_cross",
+      "chapter_tag": "第3幕 · 一停二看三通过",
+      "scene_action": "green_light_cross",
+      "characters": ["mili", "aju", "dongdong"],
+      "accent_color": "#2EC4B6",
+      "dialogues": [
+        {"speaker": "mili", "text": "叮咚！绿灯亮啦！先向左看，再向右看，确认车都停稳了！", "emotion": "happy"},
+        {"speaker": "aju", "text": "左边没车，右边大熊巴士也停好啦！我们牵着手走斑马线吧！", "emotion": "happy"}
+      ],
+      "image_prompt": "Bright joyful Animal City crosswalk under golden daylight. The pedestrian light glows bright GREEN, the yellow bear bus waits politely behind the white stop line, and Mili and Aju hold hands turning their heads left and right with happy smiles as they walk across the zebra stripes.",
+      "motion_prompt": "The traffic light switches to bright green; Mili and Aju turn their heads carefully left then right, smile at each other, hold hands, and walk happily together across the white zebra crossing.",
+      "overlay": {}
+    },
+    {
+      "id": "scene_04_safety_song",
+      "chapter_tag": "第4幕 · 安全小口诀",
+      "scene_action": "star_reward",
+      "characters": ["mili", "aju", "narrator"],
+      "accent_color": "#2EA3F2",
+      "dialogues": [
+        {"speaker": "mili", "text": "阿橘表现太棒啦，奖励你一颗安全小星星和草莓冰淇淋！", "emotion": "happy"},
+        {"speaker": "narrator", "text": "小朋友们记好口诀：红灯停、绿灯行，左右看清走斑马线！点赞收藏，下集跟阿橘一起打败糖果小怪兽！", "emotion": "happy"}
+      ],
+      "image_prompt": "Celebratory sunlit Animal City plaza with colorful rounded towers and floating star sparkles. Mili proudly pins a glowing golden star badge onto Aju's mint-green hoodie while Aju beams happily holding a pink strawberry ice-cream cone. Clean open sky space in upper half.",
+      "motion_prompt": "Mili pins a sparkling golden star onto Aju's hoodie, Aju jumps joyfully holding his strawberry ice-cream cone as golden stars and warm sunlight shimmer across the sunny plaza.",
+      "overlay": {
+        "kind": "safety_checklist",
+        "card_title": "⭐ 过马路安全小口诀 ⭐",
+        "tips": [
+          "红灯停，绿灯行，黄灯亮了等一等",
+          "先向左看，再向右看，车停稳再出发",
+          "牵紧大人手，走斑马线，绝不乱跑"
+        ]
+      }
+    }
+  ]
+}

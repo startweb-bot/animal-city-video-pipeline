@@ -1,0 +1,45 @@
+{
+  "world_style": "3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks.",
+  "characters": {
+    "mili": {
+      "name": "米粒",
+      "role": "小兔安全官",
+      "badge_emoji": "🐰",
+      "badge_color": "#2EA3F2",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "+8%",
+      "pitch": "+4Hz",
+      "visual_prompt": "Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts"
+    },
+    "aju": {
+      "name": "阿橘",
+      "role": "机灵小狐狸",
+      "badge_emoji": "🦊",
+      "badge_color": "#FF7A33",
+      "voice": "zh-CN-YunxiaNeural",
+      "rate": "+10%",
+      "pitch": "+6Hz",
+      "visual_prompt": "Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack"
+    },
+    "dongdong": {
+      "name": "咚咚大叔",
+      "role": "暖心大熊司机",
+      "badge_emoji": "🐻",
+      "badge_color": "#8C583A",
+      "voice": "zh-CN-YunjianNeural",
+      "rate": "-4%",
+      "pitch": "-4Hz",
+      "visual_prompt": "Dongdong, a friendly giant gentle brown bear bus driver with warm round eyes, wearing a neat navy-blue bus driver cap, light-blue collared shirt, and cheerful red bow tie"
+    },
+    "narrator": {
+      "name": "旁白姐姐",
+      "role": "故事姐姐",
+      "badge_emoji": "✨",
+      "badge_color": "#9B6BFF",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%",
+      "pitch": "+2Hz",
+      "visual_prompt": ""
+    }
+  }
+}

@@ -7,31 +7,27 @@ import urllib.request
 from pathlib import Path
 from typing import List, Optional
 
-from .schema import StoryEpisodeSpec
+from .schema import AnimalEpisodeSpec
 
 EPISODES_DIR = Path(__file__).resolve().parent.parent / "episodes"
 
-LLM_SYSTEM_PROMPT = """你是一位爆款抖音「聊斋志异 · 新中式水墨皮影动画」短视频总编导兼分镜师。
-请根据用户给的聊斋篇目或志怪主题，输出一个严格的 JSON 对象（不要输出 markdown 代码块之外的任何说明文字），用于驱动 9:16 竖屏双模式动画流水线（默认 2D 水墨皮影骨骼动画，亦支持 AI 图生视频 I2V）。
+LLM_SYSTEM_PROMPT = """你是一位爆款抖音「类疯狂动物城风格 · 儿童安全与好习惯 3D 动画」总编剧兼分镜导演。
+请根据用户给的儿童习惯/安全主题，输出一个严格的 JSON 对象（不要输出 markdown 代码块之外的任何说明文字），用于驱动 9:16 竖屏多角色配音与 3D 皮克斯 AI 视频流水线。
 
-每个 scene 必须指定：
-- `animation_type`（2D 水墨皮影骨骼动作模板）：
-  - "alley_encounter": 寒夜书生提红灯笼漫步 + 白衣美人水袖飘动与鬼影闪现
-  - "taoist_warning": 老道士挥舞拂尘剑指警告 + 书生周身幽蓝死气缠绕
-  - "window_peek_reveal": 推镜穿过破窗棂 + 烛火下青面厉鬼执笔动态画眉涂唇 + 墙上巨影呼吸
-  - "exorcism_battle": 拂尘金光镇门 → 木门爆碎 → 老道士桃木剑气斩妖化烟三段动作戏
-  - "dawn_moral": 黎明月洞门孤亭 + 残烛青烟袅袅 + 朱砂印章落下收尾
-  - "mountain_climb": 书生提灯夜登墨山拜访仙师
-  - "wall_walk": 念咒穿墙灵光涌动
-- `image_prompt`：英文静帧画风提示词（用于 AI 绘图与 I2V 首帧，强调 no text, no watermark）
-- `motion_prompt`：英文动态运镜与角色动作提示词（用于可灵 / Wan2.1 / 即梦 I2V 视频模型）
-- `layout`："title_banner" | "illustration" | "scroll_quote" | "climax_beats" | "moral_card"
-- `atmosphere` 数组：["mist", "embers", "fireflies", "candle_flicker", "sacred_sparks"]
-- `mood`："mystery" | "eerie" | "climax" | "solemn"
+常驻原创角色（必须从以下角色 ID 选择，保持全系列人设一致）：
+- "mili"：小兔安全官米粒（热情温柔、有责任感）
+- "aju"：机灵小狐狸阿橘（好奇爱玩、常差点犯错但知错就改）
+- "dongdong"：暖心大熊司机咚咚大叔（温和稳重）
+- "narrator"：旁白姐姐（串场与结尾互动）
 
-要求：
-- 总计 5 个 scene，总口播字数控制在 210~280 字（约 55~70 秒），前 3 秒有强悬疑钩子，结尾有蒲松龄「异史氏曰」警世收尾与下期预告。
-- 必须包含字段：slug, series_tag, story_name, seal_text(2~4字), title(<=30字), douyin_caption, hashtags(数组), cover_title(含\\n两行), cover_subtitle, cover_badge, voice("zh-CN-YunjianNeural"), voice_rate("+10%"), aigc_declared(true), scenes(数组)。
+结构规范：
+- 共 4 幕 scene，总时长控制在 45~60 秒（每幕 2~3 句生动短对话，语言充满童趣、拟声词和互动感）：
+  - 第 1 幕：日常诱惑/差点犯错（overlay: {"kind": "opening_title", "big_title": "《标题》", "subtitle": "🐰 米粒 × 🦊 阿橘 陪你学安全"}）
+  - 第 2 幕：及时制止/生动科普为什么危险
+  - 第 3 幕：正确做法示范（一二三步骤）
+  - 第 4 幕：趣味安全口诀总结 + 奖励星星（overlay: {"kind": "safety_checklist", "card_title": "⭐ 动物城安全小口诀 ⭐", "tips": ["口诀1", "口诀2", "口诀3"]}）
+- 每幕必须包含：id, chapter_tag, scene_action("crosswalk_temptation"|"bus_stop_warning"|"green_light_cross"|"star_reward"), characters(数组), dialogues([{"speaker": "aju", "text": "...", "emotion": "excited"}]), image_prompt(英文3D皮克斯画面描述), motion_prompt(英文AI图生视频动作运镜), accent_color, overlay。
+- 顶层必填字段：slug, series_tag("动物城安全小课堂"), episode_num, lesson_topic, title(<=30字), douyin_caption, hashtags(数组), cover_title(含\\n两行), cover_subtitle, cover_badge("动物城安全小课堂"), safety_tips(3条数组), cta_text, aigc_declared(true), scenes(数组)。
 """
 
 
@@ -41,7 +37,7 @@ def list_builtin_episodes() -> List[str]:
     return sorted(p.stem for p in EPISODES_DIR.glob("*.json"))
 
 
-def load_episode_from_file(path: str | Path) -> StoryEpisodeSpec:
+def load_episode_from_file(path: str | Path) -> AnimalEpisodeSpec:
     p = Path(path)
     if not p.exists():
         candidate = EPISODES_DIR / f"{path}.json"
@@ -50,10 +46,10 @@ def load_episode_from_file(path: str | Path) -> StoryEpisodeSpec:
         else:
             available = ", ".join(list_builtin_episodes())
             raise FileNotFoundError(
-                f"未找到剧本文件: {path}。当前内置聊斋剧本: {available}"
+                f"未找到剧本文件: {path}。当前内置动物城剧本: {available}"
             )
     data = json.loads(p.read_text(encoding="utf-8"))
-    return StoryEpisodeSpec.from_dict(data)
+    return AnimalEpisodeSpec.from_dict(data)
 
 
 def generate_episode_with_llm(
@@ -61,8 +57,8 @@ def generate_episode_with_llm(
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
     model: Optional[str] = None,
-) -> StoryEpisodeSpec:
-    """Generate a new Liaozhai storyboard JSON using any OpenAI-compatible LLM API."""
+) -> AnimalEpisodeSpec:
+    """Generate a new multi-character Animal City kids' safety episode JSON via any OpenAI-compatible LLM."""
     key = api_key or os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY")
     url = (
         base_url
@@ -75,7 +71,7 @@ def generate_episode_with_llm(
     if not key:
         raise RuntimeError(
             "未检测到 LLM_API_KEY（或 OPENAI_API_KEY）。"
-            "零成本模式下请直接使用内置剧本：--episode huapi 或 --episode laoshan_daoshi"
+            "零成本模式下请直接使用内置剧本：--episode ep01_cross_road 或 --episode ep02_brush_teeth"
         )
 
     endpoint = f"{url}/chat/completions"
@@ -84,7 +80,7 @@ def generate_episode_with_llm(
         "temperature": 0.75,
         "messages": [
             {"role": "system", "content": LLM_SYSTEM_PROMPT},
-            {"role": "user", "content": f"请为以下聊斋/中式志怪故事生成 9:16 动画分镜 JSON：{topic}"},
+            {"role": "user", "content": f"请为以下儿童安全/好习惯主题生成动物城 9:16 动画分镜 JSON：{topic}"},
         ],
     }
 
@@ -104,4 +100,4 @@ def generate_episode_with_llm(
     match = re.search(r"```(?:json)?\s*(\{.*\})\s*```", content, re.DOTALL)
     json_str = match.group(1) if match else content
     data = json.loads(json_str)
-    return StoryEpisodeSpec.from_dict(data)
+    return AnimalEpisodeSpec.from_dict(data)

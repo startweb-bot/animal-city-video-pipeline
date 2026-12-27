@@ -9,8 +9,10 @@ import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from .schema import StoryEpisodeSpec, StorySceneSpec
+from .schema import AnimalEpisodeSpec
 from .tts_engine import SceneAudioResult
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def _encode_image_data_uri(image_path: Path) -> str:
@@ -43,52 +45,25 @@ def _download_file(url: str, out_path: Path) -> Path:
     return out_path
 
 
-def _generate_clip_siliconflow(
-    image_path: Path,
-    prompt: str,
-    out_mp4: Path,
-    api_key: str,
-    base_url: str,
-    model: str,
-) -> Path:
-    """SiliconFlow Wan2.1 Image-to-Video API (/v1/video/submit -> /v1/video/status)."""
-    submit_url = f"{base_url.rstrip('/')}/video/submit"
-    status_url = f"{base_url.rstrip('/')}/video/status"
-    res = _http_json(
-        submit_url,
-        {
-            "model": model,
-            "prompt": prompt,
-            "image": _encode_image_data_uri(image_path),
-            "image_size": "720x1280",
-        },
-        api_key=api_key,
-    )
-    request_id = res.get("requestId") or res.get("id")
-    if not request_id:
-        raise RuntimeError(f"SiliconFlow submit returned unexpected payload: {res}")
-
-    for _ in range(120):
-        time.sleep(4)
-        st = _http_json(status_url, {"requestId": request_id}, api_key=api_key)
-        status = str(st.get("status", "")).lower()
-        if status in ("succeed", "succeeded", "completed"):
-            vids = (st.get("results") or {}).get("videos") or []
-            if vids and vids[0].get("url"):
-                return _download_file(vids[0]["url"], out_mp4)
-            raise RuntimeError(f"SiliconFlow completed without video URL: {st}")
-        if status in ("failed", "error"):
-            raise RuntimeError(f"SiliconFlow I2V failed: {st}")
-    raise TimeoutError("SiliconFlow I2V timed out after 8 minutes")
+def find_local_clip(episode: AnimalEpisodeSpec, clip_ref: str, scene_id: str) -> Optional[Path]:
+    """Allow creators to drop AI-generated MP4 clips from 即梦 / 可灵 web UI directly into
+    assets/<slug>/clips/<scene_id>.mp4 for automatic multi-voice dubbing, subtitles & Douyin packaging."""
+    candidates = []
+    if clip_ref:
+        candidates += [
+            Path(clip_ref),
+            REPO_ROOT / clip_ref,
+            REPO_ROOT / "assets" / episode.slug / "clips" / clip_ref,
+        ]
+    candidates.append(REPO_ROOT / "assets" / episode.slug / "clips" / f"{scene_id}.mp4")
+    for c in candidates:
+        if c.exists() and c.is_file() and c.stat().st_size > 10_000:
+            return c.resolve()
+    return None
 
 
 def _generate_clip_volcengine(
-    image_path: Path,
-    prompt: str,
-    out_mp4: Path,
-    api_key: str,
-    base_url: str,
-    model: str,
+    image_path: Path, prompt: str, out_mp4: Path, api_key: str, base_url: str, model: str
 ) -> Path:
     """Volcengine Ark / 即梦 Seedance I2V API (/api/v3/contents/generations/tasks)."""
     tasks_url = f"{base_url.rstrip('/')}/contents/generations/tasks"
@@ -105,7 +80,7 @@ def _generate_clip_volcengine(
     )
     task_id = res.get("id")
     if not task_id:
-        raise RuntimeError(f"Volcengine I2V submit failed: {res}")
+        raise RuntimeError(f"Volcengine Seedance submit failed: {res}")
 
     for _ in range(120):
         time.sleep(4)
@@ -115,19 +90,14 @@ def _generate_clip_volcengine(
             vid_url = (st.get("content") or {}).get("video_url")
             if vid_url:
                 return _download_file(vid_url, out_mp4)
-            raise RuntimeError(f"Volcengine task succeeded without video_url: {st}")
+            raise RuntimeError(f"Seedance task succeeded without video_url: {st}")
         if status in ("failed", "cancelled", "expired"):
-            raise RuntimeError(f"Volcengine I2V failed: {st}")
-    raise TimeoutError("Volcengine I2V timed out")
+            raise RuntimeError(f"Seedance I2V failed: {st}")
+    raise TimeoutError("Seedance I2V timed out")
 
 
 def _generate_clip_kling(
-    image_path: Path,
-    prompt: str,
-    out_mp4: Path,
-    api_key: str,
-    base_url: str,
-    model: str,
+    image_path: Path, prompt: str, out_mp4: Path, api_key: str, base_url: str, model: str
 ) -> Path:
     """Kling AI (可灵) Image-to-Video REST API (/v1/videos/image2video)."""
     endpoint = f"{base_url.rstrip('/')}/videos/image2video"
@@ -163,78 +133,108 @@ def _generate_clip_kling(
     raise TimeoutError("Kling I2V timed out")
 
 
+def _generate_clip_siliconflow(
+    image_path: Path, prompt: str, out_mp4: Path, api_key: str, base_url: str, model: str
+) -> Path:
+    """SiliconFlow Wan2.1 Image-to-Video API (/v1/video/submit -> /v1/video/status)."""
+    submit_url = f"{base_url.rstrip('/')}/video/submit"
+    status_url = f"{base_url.rstrip('/')}/video/status"
+    res = _http_json(
+        submit_url,
+        {
+            "model": model,
+            "prompt": prompt,
+            "image": _encode_image_data_uri(image_path),
+            "image_size": "720x1280",
+        },
+        api_key=api_key,
+    )
+    request_id = res.get("requestId") or res.get("id")
+    if not request_id:
+        raise RuntimeError(f"SiliconFlow submit returned unexpected payload: {res}")
+
+    for _ in range(120):
+        time.sleep(4)
+        st = _http_json(status_url, {"requestId": request_id}, api_key=api_key)
+        status = str(st.get("status", "")).lower()
+        if status in ("succeed", "succeeded", "completed"):
+            vids = (st.get("results") or {}).get("videos") or []
+            if vids and vids[0].get("url"):
+                return _download_file(vids[0]["url"], out_mp4)
+            raise RuntimeError(f"SiliconFlow completed without video URL: {st}")
+        if status in ("failed", "error"):
+            raise RuntimeError(f"SiliconFlow I2V failed: {st}")
+    raise TimeoutError("SiliconFlow I2V timed out")
+
+
 def is_i2v_configured() -> bool:
     return bool(os.getenv("VIDEO_API_KEY", "").strip())
 
 
-def generate_i2v_scene_clips(
-    episode: StoryEpisodeSpec,
+def resolve_ai_video_clips(
+    episode: AnimalEpisodeSpec,
     scene_images: Dict[str, Path],
     out_clips_dir: Path,
 ) -> Dict[str, Path]:
-    """Generate real AI video clips for each scene via configured I2V provider.
-
-    Supported env vars:
-      VIDEO_API_KEY       - Required bearer token for the I2V service
-      VIDEO_API_PROVIDER  - siliconflow (default) | volcengine | kling
-      VIDEO_API_BASE_URL  - Optional custom base URL
-      VIDEO_MODEL         - Optional model name override
-    """
+    """Resolve local AI video clips OR call configured AI Video API (Volcengine Seedance / Kling / Wan2.1)."""
+    out_clips_dir.mkdir(parents=True, exist_ok=True)
     api_key = os.getenv("VIDEO_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("未检测到 VIDEO_API_KEY，无法调用 AI 图生视频 API。")
-
-    provider = os.getenv("VIDEO_API_PROVIDER", "siliconflow").strip().lower()
+    provider = os.getenv("VIDEO_API_PROVIDER", "volcengine").strip().lower()
     defaults = {
-        "siliconflow": ("https://api.siliconflow.cn/v1", "Wan-AI/Wan2.1-I2V-14B-720P"),
         "volcengine": ("https://ark.cn-beijing.volces.com/api/v3", "doubao-seedance-1-0-pro-250528"),
         "kling": ("https://api.klingai.com/v1", "kling-v1-6"),
+        "siliconflow": ("https://api.siliconflow.cn/v1", "Wan-AI/Wan2.1-I2V-14B-720P"),
     }
-    def_url, def_model = defaults.get(provider, defaults["siliconflow"])
+    def_url, def_model = defaults.get(provider, defaults["volcengine"])
     base_url = os.getenv("VIDEO_API_BASE_URL") or def_url
     model = os.getenv("VIDEO_MODEL") or def_model
 
-    out_clips_dir.mkdir(parents=True, exist_ok=True)
     clips: Dict[str, Path] = {}
     for scene in episode.scenes:
-        out_mp4 = out_clips_dir / f"{scene.id}.mp4"
-        if out_mp4.exists() and out_mp4.stat().st_size > 10_000:
-            clips[scene.id] = out_mp4
-            print(f"      - {scene.id}: 复用已生成 AI 视频片段 [{out_mp4.name}]")
+        local_clip = find_local_clip(episode, scene.clip_file, scene.id)
+        if local_clip:
+            clips[scene.id] = local_clip
+            print(f"      - {scene.id}: 导入本地 AI 视频镜头 [{local_clip.name}]")
             continue
 
-        motion = scene.motion_prompt or scene.image_prompt or scene.narration
-        prompt = f"Neo-Chinese dark supernatural ink-wash animation, fluid cinematic motion. {motion}"
-        src_img = scene_images[scene.id]
-        print(f"      - {scene.id}: 正在调用 {provider} ({model}) 生成动态镜头...")
+        cached = out_clips_dir / f"{scene.id}.mp4"
+        if cached.exists() and cached.stat().st_size > 10_000:
+            clips[scene.id] = cached
+            print(f"      - {scene.id}: 复用已生成 AI 视频片段 [{cached.name}]")
+            continue
 
-        if provider == "volcengine":
-            _generate_clip_volcengine(src_img, prompt, out_mp4, api_key, base_url, model)
-        elif provider == "kling":
-            _generate_clip_kling(src_img, prompt, out_mp4, api_key, base_url, model)
+        if not api_key or scene.id not in scene_images:
+            continue
+
+        motion = scene.motion_prompt or scene.image_prompt or "Cute 3D Pixar animated animals smiling and talking gently"
+        prompt = f"3D Pixar Disney animated film style, smooth expressive character animation, bright sunny daylight. {motion}"
+        print(f"      - {scene.id}: 正在调用 {provider} ({model}) 生成 3D 动物城动画片段...")
+        if provider == "kling":
+            _generate_clip_kling(scene_images[scene.id], prompt, cached, api_key, base_url, model)
+        elif provider == "siliconflow":
+            _generate_clip_siliconflow(scene_images[scene.id], prompt, cached, api_key, base_url, model)
         else:
-            _generate_clip_siliconflow(src_img, prompt, out_mp4, api_key, base_url, model)
-        clips[scene.id] = out_mp4
+            _generate_clip_volcengine(scene_images[scene.id], prompt, cached, api_key, base_url, model)
+        clips[scene.id] = cached
 
     return clips
 
 
-def compose_i2v_video_stream(
-    episode: StoryEpisodeSpec,
+def compose_ai_video_stream(
+    episode: AnimalEpisodeSpec,
     audio_results: List[SceneAudioResult],
     scene_clips: Dict[str, Path],
     srt_path: Path,
     out_video_mp4: Path,
 ) -> Path:
-    """Normalize, time-fit, concatenate AI I2V clips to 1080x1920 30fps and burn Douyin safe-zone subtitles."""
-    tmp_dir = out_video_mp4.parent / "i2v_norm"
+    """Normalize, time-fit, concatenate AI video clips to 1080x1920 30fps and burn colorful kid-friendly subtitles."""
+    tmp_dir = out_video_mp4.parent / "ai_clips_norm"
     tmp_dir.mkdir(parents=True, exist_ok=True)
     norm_files: List[Path] = []
 
     for scene, aud in zip(episode.scenes, audio_results):
         src = scene_clips[scene.id]
         dst = tmp_dir / f"{scene.id}_norm.mp4"
-        # Loop clip seamlessly if shorter than narration, scale+crop to 1080x1920 30fps
         subprocess.run(
             [
                 "ffmpeg",
@@ -287,12 +287,11 @@ def compose_i2v_video_stream(
         check=True,
     )
 
-    # Burn crisp Chinese serif subtitles in Douyin safe zone
     escaped_srt = str(srt_path.resolve()).replace("\\", "/").replace(":", "\\:")
     style = (
-        "FontName=Noto Serif CJK SC,FontSize=15,PrimaryColour=&H00E8F4FA,"
-        "OutlineColour=&H000A0A0E,BackColour=&H990A0D12,BorderStyle=3,Outline=2,Shadow=0,"
-        "Alignment=2,MarginV=68,MarginL=28,MarginR=44"
+        "FontName=Noto Sans CJK SC,FontSize=16,Bold=1,PrimaryColour=&H00FFFFFF,"
+        "OutlineColour=&H0026364D,BackColour=&HB016253A,BorderStyle=3,Outline=2,Shadow=0,"
+        "Alignment=2,MarginV=72,MarginL=28,MarginR=44"
     )
     subprocess.run(
         [

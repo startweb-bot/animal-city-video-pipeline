@@ -1,0 +1,31 @@
+=== 动物城儿童动画 · 3D 皮克斯分镜提示词表：《红绿灯大冒险》 ===
+说明：如需在即梦/可灵网页端手动生成电影级 3D 片段，可直接复制下方每幕的【生图提示词】与【动态运镜提示词】；
+      生成 MP4 后放入 assets/ep01_cross_road/clips/<scene_id>.mp4，再运行 run_pipeline.py 即可自动多角色配音+字幕封装！
+
+【第 1 幕】scene_01_temptation (第1幕 · 冰淇淋诱惑)
+  出场角色: aju, mili
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack; Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts. Vibrant sunny Animal City boulevard crosswalk. Aju eagerly leans forward on the sidewalk pointing across the white zebra stripes toward a pastel pink ice-cream truck parked across the street, while Mili reaches out with a worried expression beside a brightly glowing RED pedestrian traffic light.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    The orange fox boy bounces excitedly pointing toward the pastel ice-cream truck while the white bunny officer steps forward reaching out urgently as the red traffic light blinks warmly in bright sunlight.
+
+【第 2 幕】scene_02_bus_warning (第2幕 · 大熊巴士刹车)
+  出场角色: mili, dongdong, aju
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Dongdong, a friendly giant gentle brown bear bus driver with warm round eyes, wearing a neat navy-blue bus driver cap, light-blue collared shirt, and cheerful red bow tie; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack. Dramatic cute Pixar crosswalk angle: Mili holds up a bright red circular STOP paddle protecting startled Aju on the sidewalk as giant friendly brown bear driver Dongdong smiles gently from the cab of a cheerful yellow double-decker Animal City bus gliding safely past.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    The cheerful yellow double-decker bus glides smoothly across the crosswalk while bear driver Dongdong waves gently from the window; Mili holds her stop sign steady and Aju's bushy fox tail puffs up in surprise.
+
+【第 3 幕】scene_03_green_cross (第3幕 · 一停二看三通过)
+  出场角色: mili, aju, dongdong
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack; Dongdong, a friendly giant gentle brown bear bus driver with warm round eyes, wearing a neat navy-blue bus driver cap, light-blue collared shirt, and cheerful red bow tie. Bright joyful Animal City crosswalk under golden daylight. The pedestrian light glows bright GREEN, the yellow bear bus waits politely behind the white stop line, and Mili and Aju hold hands turning their heads left and right with happy smiles as they walk across the zebra stripes.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    The traffic light switches to bright green; Mili and Aju turn their heads carefully left then right, smile at each other, hold hands, and walk happily together across the white zebra crossing.
+
+【第 4 幕】scene_04_safety_song (第4幕 · 安全小口诀)
+  出场角色: mili, aju, narrator
+  3D 首帧提示词 (Seedream / FLUX / Midjourney):
+    3D Pixar and Disney animated feature film style, vibrant sunny Animal City metropolis with colorful rounded architecture and lush trees, soft volumetric daylight, ultra-detailed fluffy fur texture with subsurface scattering, expressive big cartoon eyes, cinematic shallow depth of field, Octane render, vertical 9:16 composition, strictly no text, no letters, no watermarks. Featuring characters: Mili, an adorable cream-white lop-eared bunny girl with big bright amber eyes and cheerful expression, wearing a sky-blue junior safety officer vest with a small golden star badge over a crisp white polo shirt and navy shorts; Aju, a playful fluffy orange-red fox boy with big curious emerald-green eyes, white-tipped bushy tail, wearing a mint-green hoodie with a bright yellow mini backpack. Celebratory sunlit Animal City plaza with colorful rounded towers and floating star sparkles. Mili proudly pins a glowing golden star badge onto Aju's mint-green hoodie while Aju beams happily holding a pink strawberry ice-cream cone. Clean open sky space in upper half.
+  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):
+    Mili pins a sparkling golden star onto Aju's hoodie, Aju jumps joyfully holding his strawberry ice-cream cone as golden stars and warm sunlight shimmer across the sunny plaza.

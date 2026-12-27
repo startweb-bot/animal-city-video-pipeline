@@ -1,0 +1,26 @@
+{
+  "slug": "ep01_cross_road",
+  "lesson_topic": "红绿灯大冒险",
+  "title": "小狐狸为了买冰淇淋差点闯红灯？动物城交通安全口诀一听就会！",
+  "caption": "宝贝过马路总爱往前冲怎么办？快让小兔安全官米粒和小狐狸阿橘，用 50 秒动画教会孩子「一停二看三通过」！建议家长点赞收藏陪娃看～AI辅助制作",
+  "hashtags": [
+    "儿童安全教育",
+    "儿童动画",
+    "交通安全",
+    "育儿启蒙",
+    "动物城安全小课堂",
+    "早教动画"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 56.2,
+  "render_mode": "cartoon_preview",
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T14:22:39.469732+00:00"
+}

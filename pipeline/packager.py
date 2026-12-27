@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 
-from .schema import StoryEpisodeSpec
+from .schema import AnimalEpisodeSpec
 from .tts_engine import SceneAudioResult
 
 
@@ -29,7 +29,7 @@ def write_srt(audio_results: List[SceneAudioResult], out_srt: Path) -> Path:
         for cap in aud.captions:
             lines.append(str(idx))
             lines.append(f"{_fmt_srt_time(offset + cap.start)} --> {_fmt_srt_time(offset + cap.end)}")
-            lines.append(cap.text)
+            lines.append(f"{cap.speaker_name}：{cap.text}")
             lines.append("")
             idx += 1
         offset += aud.duration
@@ -69,9 +69,9 @@ def mux_final_video(
     voice_wav: Path,
     bgm_wav: Path,
     final_mp4: Path,
-    episode: StoryEpisodeSpec,
+    episode: AnimalEpisodeSpec,
 ) -> Path:
-    """Mux H.264 9:16 video + storytelling voiceover + ducked guofeng BGM, embedding AIGC metadata."""
+    """Mux H.264 9:16 video + multi-character cartoon dialogue + upbeat marimba BGM, embedding AIGC metadata."""
     aigc_meta = json.dumps(
         {
             "AIGC": {
@@ -95,7 +95,7 @@ def mux_final_video(
         "-i",
         str(bgm_wav),
         "-filter_complex",
-        "[1:a]volume=1.08[vo];[2:a]volume=0.22[bg];[vo][bg]amix=inputs=2:duration=first:dropout_transition=2,dynaudnorm=f=150:g=15[aout]",
+        "[1:a]volume=1.10[vo];[2:a]volume=0.18[bg];[vo][bg]amix=inputs=2:duration=first:dropout_transition=2,dynaudnorm=f=150:g=15[aout]",
         "-map",
         "0:v:0",
         "-map",
@@ -122,17 +122,18 @@ def mux_final_video(
 
 def write_publish_bundle(
     out_dir: Path,
-    episode: StoryEpisodeSpec,
+    episode: AnimalEpisodeSpec,
     final_mp4: Path,
     cover_jpg: Path,
     srt_path: Path,
     duration: float,
     tts_engines: List[str],
+    render_mode: str,
 ) -> Path:
     """Write meta.json (consumed by douyin_uploader.py & local_studio.py) and checklist."""
     meta = {
         "slug": episode.slug,
-        "story_name": episode.story_name,
+        "lesson_topic": episode.lesson_topic,
         "title": episode.title,
         "caption": episode.douyin_caption,
         "hashtags": episode.hashtags,
@@ -142,6 +143,7 @@ def write_publish_bundle(
         "resolution": "1080x1920",
         "aspect_ratio": "9:16",
         "duration_seconds": round(duration, 2),
+        "render_mode": render_mode,
         "aigc_declared": episode.aigc_declared,
         "tts_engines_used": sorted(set(tts_engines)),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -150,8 +152,9 @@ def write_publish_bundle(
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
     tags_str = " ".join(f"#{t.lstrip('#')}" for t in episode.hashtags)
-    checklist = f"""=== 聊斋志异 · 抖音发布包检查清单 ===
-篇目名称: 《{episode.story_name}》
+    checklist = f"""=== 动物城安全小课堂 · 抖音发布包检查清单 ===
+课程主题: 《{episode.lesson_topic}》
+渲染模式: {render_mode}
 视频文件: {final_mp4.name} ({round(duration, 1)}s, 1080x1920 9:16)
 封面图片: {cover_jpg.name}
 字幕文件: {srt_path.name} (已硬烧录至抖音安全区)
@@ -159,13 +162,10 @@ def write_publish_bundle(
 【建议标题/正文】
 {episode.douyin_caption} {tags_str}
 
-【合规与发布建议】
-1. 作品声明：本视频含 AI 绘本插画与神经网络配音，MP4 容器已写入 AIGC 元数据；上传后请确认抖音发布页已勾选「内容由AI生成」。
-2. 推荐本机上传命令：
-   - 仅上传并存草稿箱（最稳推荐）：
-     python uploader/douyin_uploader.py --upload "{out_dir}" --draft --chrome-channel chrome
-   - 接管已登录真实 Chrome（CDP 模式）：
-     python uploader/douyin_uploader.py --upload "{out_dir}" --cdp-url http://127.0.0.1:9222 --draft
+【3D 电影级画质升级提示】
+如想把本集一键升级为即梦/可灵 3D 皮克斯画质，可配置 VIDEO_API_KEY + IMAGE_API_KEY 自动生成，
+或直接复制同目录 prompts_for_jimeng_kling.txt 到即梦/可灵网页端生成 4 段视频，
+放入 assets/{episode.slug}/clips/<scene_id>.mp4 后重新运行 run_pipeline.py！
 """
     (out_dir / "publish_checklist.txt").write_text(checklist, encoding="utf-8")
     return meta_path

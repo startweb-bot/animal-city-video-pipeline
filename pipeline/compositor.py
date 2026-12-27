@@ -3,17 +3,17 @@ from __future__ import annotations
 import base64
 import subprocess
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from playwright.sync_api import sync_playwright
 
-from .schema import StoryEpisodeSpec
+from .schema import AnimalEpisodeSpec, build_consistent_pixar_prompt
 from .tts_engine import SceneAudioResult
 
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
-STAGE_HTML = Path(__file__).resolve().parent / "puppet_stage.html"
+STAGE_HTML = Path(__file__).resolve().parent / "kids_stage.html"
 
 
 def _file_to_data_uri(path: Optional[Path]) -> str:
@@ -27,12 +27,11 @@ def _file_to_data_uri(path: Optional[Path]) -> str:
 
 
 def build_timeline_payload(
-    episode: StoryEpisodeSpec,
+    episode: AnimalEpisodeSpec,
     audio_results: List[SceneAudioResult],
     scene_images: Optional[Dict[str, Path]] = None,
     cover_image: Optional[Path] = None,
-) -> Dict:
-    """Build deterministic timeline JSON with embedded painted ink-wash backdrops."""
+) -> Dict[str, Any]:
     scenes_payload = []
     cursor = 0.0
     for scene, aud in zip(episode.scenes, audio_results):
@@ -42,33 +41,42 @@ def build_timeline_payload(
                 "spec": {
                     "id": scene.id,
                     "chapter_tag": scene.chapter_tag,
-                    "animation_type": scene.animation_type,
+                    "scene_action": scene.scene_action,
+                    "characters": scene.characters,
                     "image_url": _file_to_data_uri(img_path),
-                    "layout": scene.layout,
-                    "atmosphere": scene.atmosphere,
-                    "mood": scene.mood,
                     "accent_color": scene.accent_color,
                     "overlay": scene.overlay,
                 },
                 "start": round(cursor, 4),
                 "duration": round(aud.duration, 4),
                 "captions": [
-                    {"text": c.text, "start": round(c.start, 4), "end": round(c.end, 4)}
+                    {
+                        "speaker": c.speaker,
+                        "speaker_name": c.speaker_name,
+                        "badge_emoji": c.badge_emoji,
+                        "badge_color": c.badge_color,
+                        "text": c.text,
+                        "start": round(c.start, 4),
+                        "end": round(c.end, 4),
+                    }
                     for c in aud.captions
                 ],
             }
         )
         cursor += aud.duration
+
     return {
         "episode": {
             "slug": episode.slug,
             "series_tag": episode.series_tag,
-            "story_name": episode.story_name,
-            "seal_text": episode.seal_text,
+            "episode_num": episode.episode_num,
+            "lesson_topic": episode.lesson_topic,
             "title": episode.title,
             "cover_title": episode.cover_title,
             "cover_subtitle": episode.cover_subtitle,
             "cover_badge": episode.cover_badge,
+            "safety_tips": episode.safety_tips,
+            "cta_text": episode.cta_text,
             "cover_image_url": _file_to_data_uri(cover_image),
         },
         "total_duration": round(cursor, 4),
@@ -76,11 +84,30 @@ def build_timeline_payload(
     }
 
 
-class PuppetVideoRenderer:
-    """Renders 1080x1920 30fps hybrid Painted Ink-Wash + Multi-Layer 2.5D & Battle FX animation
-    via Playwright headless Chromium + HTML5 Canvas 2D piped directly into FFmpeg."""
+def export_ai_prompt_sheet(
+    episode: AnimalEpisodeSpec, cast_bible: Dict[str, Any], out_txt: Path
+) -> Path:
+    """Export a clean ready-to-paste 3D Pixar prompt sheet for Jimeng (即梦) / Kling (可灵) web UIs."""
+    lines = [
+        f"=== 动物城儿童动画 · 3D 皮克斯分镜提示词表：《{episode.lesson_topic}》 ===",
+        "说明：如需在即梦/可灵网页端手动生成电影级 3D 片段，可直接复制下方每幕的【生图提示词】与【动态运镜提示词】；",
+        f"      生成 MP4 后放入 assets/{episode.slug}/clips/<scene_id>.mp4，再运行 run_pipeline.py 即可自动多角色配音+字幕封装！\n",
+    ]
+    for idx, sc in enumerate(episode.scenes, 1):
+        full_img = build_consistent_pixar_prompt(sc, cast_bible)
+        lines.append(f"【第 {idx} 幕】{sc.id} ({sc.chapter_tag})")
+        lines.append(f"  出场角色: {', '.join(sc.characters)}")
+        lines.append(f"  3D 首帧提示词 (Seedream / FLUX / Midjourney):\n    {full_img}")
+        lines.append(f"  图生视频运镜提示词 (即梦 Seedance / 可灵 Kling / Wan2.1):\n    {sc.motion_prompt}")
+        lines.append("")
+    out_txt.write_text("\n".join(lines), encoding="utf-8")
+    return out_txt
 
-    def __init__(self, episode: StoryEpisodeSpec) -> None:
+
+class AnimalCityCompositor:
+    """Renders 1080x1920 30fps Animal City kids animation & cover via Playwright Chromium + FFmpeg."""
+
+    def __init__(self, episode: AnimalEpisodeSpec) -> None:
         self.episode = episode
 
     def render_video_and_cover(
@@ -105,7 +132,7 @@ class PuppetVideoRenderer:
 
         preview_map: Dict[int, str] = {}
         for idx, sc in enumerate(timeline["scenes"]):
-            mid_f = int(round((sc["start"] + sc["duration"] * 0.45) * FPS))
+            mid_f = int(round((sc["start"] + sc["duration"] * 0.42) * FPS))
             late_f = int(round((sc["start"] + sc["duration"] * 0.78) * FPS))
             preview_map[min(total_frames - 1, mid_f)] = f"{idx + 1:02d}_{sc['spec']['id']}_a.jpg"
             preview_map[min(total_frames - 1, late_f)] = f"{idx + 1:02d}_{sc['spec']['id']}_b.jpg"
@@ -144,7 +171,7 @@ class PuppetVideoRenderer:
             page.goto(stage_url, wait_until="load")
             page.evaluate("async payload => await window.initStage(payload)", timeline)
 
-            # Render high-CTR cover with live candle glow & ink framing
+            # Render high-CTR kids cover
             page.evaluate("ep => window.renderCoverFrame(ep)", timeline["episode"])
             out_cover_jpg.write_bytes(page.screenshot(type="jpeg", quality=94))
 
@@ -162,10 +189,34 @@ class PuppetVideoRenderer:
 
                     if f_idx > 0 and f_idx % 300 == 0:
                         pct = (f_idx / total_frames) * 100.0
-                        print(f"      - 水墨动态渲染进度: {f_idx}/{total_frames} 帧 ({pct:.0f}%)")
+                        print(f"      - 动物城动画渲染进度: {f_idx}/{total_frames} 帧 ({pct:.0f}%)")
             finally:
                 proc.stdin.close()
                 rc = proc.wait()
                 browser.close()
                 if rc != 0:
-                    raise RuntimeError(f"FFmpeg animated video encoding failed with exit code {rc}")
+                    raise RuntimeError(f"FFmpeg video encoding failed with exit code {rc}")
+
+    def render_cover_only(self, out_cover_jpg: Path, cover_image: Optional[Path] = None) -> Path:
+        out_cover_jpg.parent.mkdir(parents=True, exist_ok=True)
+        ep_payload = {
+            "slug": self.episode.slug,
+            "series_tag": self.episode.series_tag,
+            "episode_num": self.episode.episode_num,
+            "lesson_topic": self.episode.lesson_topic,
+            "title": self.episode.title,
+            "cover_title": self.episode.cover_title,
+            "cover_subtitle": self.episode.cover_subtitle,
+            "cover_badge": self.episode.cover_badge,
+            "cover_image_url": _file_to_data_uri(cover_image),
+        }
+        stage_url = STAGE_HTML.resolve().as_uri()
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
+            page.goto(stage_url, wait_until="load")
+            page.evaluate("async payload => await window.initStage(payload)", {"episode": ep_payload, "scenes": []})
+            page.evaluate("ep => window.renderCoverFrame(ep)", ep_payload)
+            out_cover_jpg.write_bytes(page.screenshot(type="jpeg", quality=94))
+            browser.close()
+        return out_cover_jpg
