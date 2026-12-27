@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Generated videos & temporary build artifacts (keep demos/ tracked for immediate upload test)
+output/
+_tmp/
+
+# Local Douyin browser session / cookies (NEVER commit!)
+uploader/.browser_profile/
+uploader/.profiles/
+uploader/.real_chrome_profile/
+uploader/cookies/
+uploader/last_upload_debug.png
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

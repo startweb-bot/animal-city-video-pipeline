@@ -1,0 +1,16 @@
+=== 聊斋志异 · 抖音发布包检查清单 ===
+篇目名称: 《画皮》
+视频文件: video.mp4 (73.2s, 1080x1920 9:16)
+封面图片: cover.jpg
+字幕文件: subtitles.srt (已硬烧录至抖音安全区)
+
+【建议标题/正文】
+三更寒夜偶遇绝色女子，书生以为撞见天大艳福，却不知迎进门的是青面獠牙的画皮厉鬼……60秒新中式暗黑水墨动画重温《聊斋志异·画皮》！AI绘本辅助制作 #聊斋志异 #画皮 #中式志怪 #国风动画 #民间故事 #暗黑水墨
+
+【合规与发布建议】
+1. 作品声明：本视频含 AI 绘本插画与神经网络配音，MP4 容器已写入 AIGC 元数据；上传后请确认抖音发布页已勾选「内容由AI生成」。
+2. 推荐本机上传命令：
+   - 仅上传并存草稿箱（最稳推荐）：
+     python uploader/douyin_uploader.py --upload "demos/huapi" --draft --chrome-channel chrome
+   - 接管已登录真实 Chrome（CDP 模式）：
+     python uploader/douyin_uploader.py --upload "demos/huapi" --cdp-url http://127.0.0.1:9222 --draft

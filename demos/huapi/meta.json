@@ -1,0 +1,25 @@
+{
+  "slug": "huapi",
+  "story_name": "画皮",
+  "title": "半夜透过破窗纸一瞥，书生竟见绝色美人在画人皮！《画皮》",
+  "caption": "三更寒夜偶遇绝色女子，书生以为撞见天大艳福，却不知迎进门的是青面獠牙的画皮厉鬼……60秒新中式暗黑水墨动画重温《聊斋志异·画皮》！AI绘本辅助制作",
+  "hashtags": [
+    "聊斋志异",
+    "画皮",
+    "中式志怪",
+    "国风动画",
+    "民间故事",
+    "暗黑水墨"
+  ],
+  "video_file": "video.mp4",
+  "cover_file": "cover.jpg",
+  "srt_file": "subtitles.srt",
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 73.25,
+  "aigc_declared": true,
+  "tts_engines_used": [
+    "edge-tts"
+  ],
+  "generated_at_utc": "2026-12-27T08:43:51.605495+00:00"
+}
