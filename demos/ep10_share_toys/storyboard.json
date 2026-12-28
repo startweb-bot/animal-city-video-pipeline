@@ -27,7 +27,7 @@
     {
       "id": "scene_01_park",
       "chapter_tag": "第1幕 · 游乐园小烦恼",
-      "scene_action": "playground_share",
+      "scene_action": "playground_tug",
       "characters": [
         "aju",
         "mili"
@@ -59,7 +59,7 @@
     {
       "id": "scene_02_share",
       "chapter_tag": "第2幕 · 轮流玩快乐翻倍",
-      "scene_action": "playground_share",
+      "scene_action": "playground_build",
       "characters": [
         "mili",
         "aju"

@@ -27,7 +27,7 @@
     {
       "id": "scene_01_night",
       "chapter_tag": "第1幕 · 熬夜小狐狸",
-      "scene_action": "starry_bedroom",
+      "scene_action": "starry_bedroom_play",
       "characters": [
         "aju",
         "mili"
@@ -56,7 +56,7 @@
     {
       "id": "scene_02_dream",
       "chapter_tag": "第2幕 · 长高小魔法",
-      "scene_action": "starry_bedroom",
+      "scene_action": "starry_bedroom_grow",
       "characters": [
         "mili",
         "aju"

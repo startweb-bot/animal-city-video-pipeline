@@ -27,7 +27,7 @@
     {
       "id": "scene_01_drill",
       "chapter_tag": "第1幕 · 消防演习警报",
-      "scene_action": "fire_escape",
+      "scene_action": "fire_alarm_smoke",
       "characters": [
         "aju",
         "mili"
@@ -56,7 +56,7 @@
     {
       "id": "scene_02_119",
       "chapter_tag": "第2幕 · 不坐电梯打119",
-      "scene_action": "fire_escape",
+      "scene_action": "fire_crawl_119",
       "characters": [
         "mili",
         "dongdong",

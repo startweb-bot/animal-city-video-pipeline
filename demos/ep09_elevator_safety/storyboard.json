@@ -27,7 +27,7 @@
     {
       "id": "scene_01_elevator",
       "chapter_tag": "第1幕 · 电梯不能蹦跳",
-      "scene_action": "elevator_hall",
+      "scene_action": "elevator_jump_danger",
       "characters": [
         "aju",
         "mili"
@@ -59,7 +59,7 @@
     {
       "id": "scene_02_rules",
       "chapter_tag": "第2幕 · 文明安全乘梯",
-      "scene_action": "elevator_hall",
+      "scene_action": "elevator_polite_ride",
       "characters": [
         "mili",
         "aju"
